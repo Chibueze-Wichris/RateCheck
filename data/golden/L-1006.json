@@ -1,0 +1,38 @@
+{
+  "loadId": "L-1006",
+  "envelope": {
+    "messageId": "msg-l-1006",
+    "threadId": "thr-1006",
+    "from": "billing@coastaltrucking.com",
+    "subject": "Invoice CT-5566 \u2014 Load L-1006",
+    "receivedAt": "2026-12-12T17:30:00-06:00",
+    "attachments": [
+      {
+        "filename": "CT-5566.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"CT-5566\",\n  \"invoiceDate\": \"2026-12-12\",\n  \"loadId\": \"L-1006\",\n  \"carrierName\": \"Coastal Trucking Co\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul SEA \\u2192 PDX\",\n      \"amount\": 990\n    }\n  ],\n  \"total\": 990\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1006",
+    "currency": "USD",
+    "linehaul": 990,
+    "fuel": null,
+    "freeHours": 2,
+    "detentionRatePerHour": null,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1006",
+    "deliveryDate": "2026-12-11",
+    "arrival": "2026-12-11T13:00:00-06:00",
+    "departure": "2026-12-11T13:50:00-06:00",
+    "signedBy": "K. Brooks"
+  },
+  "expected": {
+    "verdict": "CLEAN",
+    "disputedAmount": 0.0
+  }
+}

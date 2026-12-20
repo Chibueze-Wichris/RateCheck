@@ -1,0 +1,40 @@
+{
+  "loadId": "L-1010",
+  "envelope": {
+    "messageId": "msg-l-1010",
+    "threadId": "thr-1010",
+    "from": "billing@prairiecarriers.com",
+    "subject": "Invoice PC-917 \u2014 Load L-1010",
+    "receivedAt": "2026-12-15T09:30:00-06:00",
+    "attachments": [
+      {
+        "filename": "PC-917.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"PC-917\",\n  \"invoiceDate\": \"2026-12-15\",\n  \"loadId\": \"L-1010\",\n  \"carrierName\": \"Prairie Carriers\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul KCM \\u2192 OKC\",\n      \"amount\": 2400\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 160\n    },\n    {\n      \"code\": \"DETENTION\",\n      \"description\": \"Detention 3 hrs @ $75.00\",\n      \"amount\": 225,\n      \"quantity\": 3,\n      \"unit\": \"hr\"\n    }\n  ],\n  \"total\": 2785\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1010",
+    "currency": "USD",
+    "linehaul": 2400,
+    "fuel": 160,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1010",
+    "deliveryDate": "2026-12-14",
+    "arrival": "2026-12-14T07:00:00-06:00",
+    "departure": "2026-12-14T11:30:00-06:00",
+    "signedBy": "D. Nguyen",
+    "notes": "Driver held at dock; gate log attached to POD."
+  },
+  "expected": {
+    "verdict": "LEGIT_FEE",
+    "disputedAmount": 0.0,
+    "note": "$225 detention \u2014 POD proves 4.5h wait"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "loadId": "L-1002",
+  "envelope": {
+    "messageId": "msg-l-1002",
+    "threadId": "thr-1002",
+    "from": "billing@summitfreight.com",
+    "subject": "Invoice SF-4412 \u2014 Load L-1002",
+    "receivedAt": "2026-12-10T16:22:00-06:00",
+    "attachments": [
+      {
+        "filename": "SF-4412.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"SF-4412\",\n  \"invoiceDate\": \"2026-12-10\",\n  \"loadId\": \"L-1002\",\n  \"carrierName\": \"Summit Freight Lines\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul DAL \\u2192 PHX\",\n      \"amount\": 1850\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 120\n    },\n    {\n      \"code\": \"LUMPER\",\n      \"description\": \"Lumper fee \\u2014 receipt attached\",\n      \"amount\": 75\n    }\n  ],\n  \"total\": 2045\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1002",
+    "currency": "USD",
+    "linehaul": 1850,
+    "fuel": 120,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [
+      {
+        "code": "LUMPER",
+        "amount": 75
+      }
+    ],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1002",
+    "deliveryDate": "2026-12-09",
+    "arrival": "2026-12-09T09:00:00-06:00",
+    "departure": "2026-12-09T10:45:00-06:00",
+    "signedBy": "M. Okafor"
+  },
+  "expected": {
+    "verdict": "CLEAN",
+    "disputedAmount": 0.0
+  }
+}

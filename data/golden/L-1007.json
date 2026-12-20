@@ -1,0 +1,39 @@
+{
+  "loadId": "L-1007",
+  "envelope": {
+    "messageId": "msg-l-1007",
+    "threadId": "thr-1007",
+    "from": "billing@redwoodcarrier.com",
+    "subject": "Invoice RC-1180 \u2014 Load L-1007",
+    "receivedAt": "2026-12-14T10:08:00-06:00",
+    "attachments": [
+      {
+        "filename": "RC-1180.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"RC-1180\",\n  \"invoiceDate\": \"2026-12-14\",\n  \"loadId\": \"L-1007\",\n  \"carrierName\": \"Redwood Carrier\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul OAK \\u2192 SAC\",\n      \"amount\": 2000\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 140\n    },\n    {\n      \"code\": \"DETENTION\",\n      \"description\": \"Detention 2 hrs @ $75.00\",\n      \"amount\": 150,\n      \"quantity\": 2,\n      \"unit\": \"hr\"\n    }\n  ],\n  \"total\": 2290\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1007",
+    "currency": "USD",
+    "linehaul": 2000,
+    "fuel": 140,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1007",
+    "deliveryDate": "2026-12-13",
+    "arrival": "2026-12-13T08:00:00-06:00",
+    "departure": "2026-12-13T09:15:00-06:00",
+    "signedBy": "P. Singh"
+  },
+  "expected": {
+    "verdict": "FAKE_FEE",
+    "disputedAmount": 150.0,
+    "note": "POD shows a 1.25h wait \u2014 inside the 2 free hours"
+  }
+}

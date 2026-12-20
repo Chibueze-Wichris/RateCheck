@@ -1,0 +1,39 @@
+{
+  "loadId": "L-1008",
+  "envelope": {
+    "messageId": "msg-l-1008",
+    "threadId": "thr-1008",
+    "from": "billing@blueridgeway.com",
+    "subject": "Invoice 88290 \u2014 Load L-1008",
+    "receivedAt": "2026-12-15T08:55:00-06:00",
+    "attachments": [
+      {
+        "filename": "88290.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"88290\",\n  \"invoiceDate\": \"2026-12-15\",\n  \"loadId\": \"L-1008\",\n  \"carrierName\": \"Blue Ridge Transport\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul CHI \\u2192 IND\",\n      \"amount\": 2000\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 140\n    },\n    {\n      \"code\": \"DETENTION\",\n      \"description\": \"Detention 4 hrs @ $75.00\",\n      \"amount\": 300,\n      \"quantity\": 4,\n      \"unit\": \"hr\"\n    }\n  ],\n  \"total\": 2440\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1008",
+    "currency": "USD",
+    "linehaul": 2000,
+    "fuel": 140,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1008",
+    "deliveryDate": "2026-12-14",
+    "arrival": "2026-12-14T06:00:00-06:00",
+    "departure": "2026-12-14T09:00:00-06:00",
+    "signedBy": "L. Petrov"
+  },
+  "expected": {
+    "verdict": "FAKE_FEE",
+    "disputedAmount": 225.0,
+    "note": "POD proves 1 billable hour ($75); 4 hours ($300) billed"
+  }
+}

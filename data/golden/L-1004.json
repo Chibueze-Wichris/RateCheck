@@ -1,0 +1,43 @@
+{
+  "loadId": "L-1004",
+  "envelope": {
+    "messageId": "msg-l-1004",
+    "threadId": "thr-1004",
+    "from": "billing@deltahaule.com",
+    "subject": "Invoice DH-7781 \u2014 Load L-1004",
+    "receivedAt": "2026-12-12T09:40:00-06:00",
+    "attachments": [
+      {
+        "filename": "DH-7781.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"DH-7781\",\n  \"invoiceDate\": \"2026-12-12\",\n  \"loadId\": \"L-1004\",\n  \"carrierName\": \"Delta Haulage\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul ATL \\u2192 JAX\",\n      \"amount\": 1675\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 95\n    },\n    {\n      \"code\": \"LUMPER\",\n      \"description\": \"Lumper \\u2014 Walmart DC 6071\",\n      \"amount\": 65\n    }\n  ],\n  \"total\": 1835\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1004",
+    "currency": "USD",
+    "linehaul": 1675,
+    "fuel": 95,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [
+      {
+        "code": "LUMPER",
+        "amount": 65
+      }
+    ],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1004",
+    "deliveryDate": "2026-12-11",
+    "arrival": "2026-12-11T08:00:00-06:00",
+    "departure": "2026-12-11T09:20:00-06:00",
+    "signedBy": "R. Castillo"
+  },
+  "expected": {
+    "verdict": "CLEAN",
+    "disputedAmount": 0.0
+  }
+}

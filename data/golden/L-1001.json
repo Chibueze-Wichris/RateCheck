@@ -1,0 +1,38 @@
+{
+  "loadId": "L-1001",
+  "envelope": {
+    "messageId": "msg-l-1001",
+    "threadId": "thr-1001",
+    "from": "billing@blueridgeway.com",
+    "subject": "Invoice 88231 \u2014 Load L-1001",
+    "receivedAt": "2026-12-11T14:03:00-06:00",
+    "attachments": [
+      {
+        "filename": "88231.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"88231\",\n  \"invoiceDate\": \"2026-12-11\",\n  \"loadId\": \"L-1001\",\n  \"carrierName\": \"Blue Ridge Transport\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul CHI \\u2192 ATL\",\n      \"amount\": 2000\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 150\n    }\n  ],\n  \"total\": 2150\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1001",
+    "currency": "USD",
+    "linehaul": 2000,
+    "fuel": 150,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1001",
+    "deliveryDate": "2026-12-10",
+    "arrival": "2026-12-10T07:00:00-06:00",
+    "departure": "2026-12-10T08:10:00-06:00",
+    "signedBy": "J. Rivera"
+  },
+  "expected": {
+    "verdict": "CLEAN",
+    "disputedAmount": 0.0
+  }
+}

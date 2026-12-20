@@ -1,0 +1,38 @@
+{
+  "loadId": "L-1003",
+  "envelope": {
+    "messageId": "msg-l-1003",
+    "threadId": "thr-1003",
+    "from": "billing@prairiecarriers.com",
+    "subject": "Invoice PC-903 \u2014 Load L-1003",
+    "receivedAt": "2026-12-09T11:05:00-06:00",
+    "attachments": [
+      {
+        "filename": "PC-903.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"PC-903\",\n  \"invoiceDate\": \"2026-12-09\",\n  \"loadId\": \"L-1003\",\n  \"carrierName\": \"Prairie Carriers\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul KCM \\u2192 STL\",\n      \"amount\": 2400\n    }\n  ],\n  \"total\": 2400\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1003",
+    "currency": "USD",
+    "linehaul": 2400,
+    "fuel": null,
+    "freeHours": 2,
+    "detentionRatePerHour": null,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1003",
+    "deliveryDate": "2026-12-08",
+    "arrival": "2026-12-08T06:30:00-06:00",
+    "departure": "2026-12-08T07:30:00-06:00",
+    "signedBy": "D. Nguyen"
+  },
+  "expected": {
+    "verdict": "CLEAN",
+    "disputedAmount": 0.0
+  }
+}

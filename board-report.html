@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board Meeting — RateCheck MVP Stack &amp; Architecture</title>
+<style>
+  :root{
+    --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --gold:#d4af37;
+    --mp:#2563eb; --tt:#059669; --bt:#ea580c; --ak:#7c3aed; --an:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f5f7;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 24px 72px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:34px;line-height:1.2;margin:10px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 26px}
+  .banner{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);
+    border-radius:10px;padding:16px 20px;margin-bottom:30px;font-size:15px}
+  .banner strong{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .mono{width:48px;height:48px;border-radius:50%;color:#fff;font-weight:700;font-size:16px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:.02em}
+  .m1{background:var(--mp)} .m2{background:var(--tt)} .m3{background:var(--bt)}
+  .m4{background:var(--ak)} .m5{background:var(--an)}
+  .name{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .lens{font-size:13px;color:var(--muted);margin:1px 0 0}
+  .card p{margin:0 0 12px;font-size:15.2px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:8px 0 12px;padding-left:22px}
+  .card li{margin:5px 0;font-size:15px}
+  .pull{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:#374151;font-style:italic}
+  .verdict{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:32px 30px;margin-top:34px}
+  .badge{display:inline-block;background:linear-gradient(135deg,#f0d77b,var(--gold));color:#1f1a08;
+    font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  .verdict h2{color:#fff;font-size:22px;margin:0 0 18px;letter-spacing:-.01em}
+  .verdict h3{color:#f8fafc;font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin:22px 0 8px}
+  .verdict h3:first-of-type{margin-top:0}
+  .verdict p,.verdict li{color:#cbd5e1;font-size:15px}
+  .verdict ul{padding-left:22px;margin:6px 0}
+  .verdict li{margin:7px 0}
+  .verdict strong{color:#fff}
+  .first-move{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px 18px;margin-top:22px}
+  .first-move .lbl{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .first-move p{margin:0;color:#f1f5f9;font-size:15.5px}
+  .footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Board Meeting · 20 Dec 2026</div>
+  <h1>RateCheck MVP: Stack &amp; Architecture</h1>
+  <p class="sub">Five advisers · One question · One verdict</p>
+
+  <div class="banner">
+    <strong>The question on the table</strong>
+    Which stack and architecture builds RateCheck — the surprise-fee catcher — on entirely free tiers?
+    TypeScript/Next.js vs Python/FastAPI; where the Gmail poller runs (Supabase Edge vs Vercel serverless vs
+    a local worker); and how the mock/demo mode relates to the live Gmail–Sheets–Slack–Gemini integrations.
+  </div>
+
+  <!-- Matt Pocock -->
+  <div class="card">
+    <div class="head">
+      <div class="mono m1">MP</div>
+      <div><p class="name">Matt Pocock</p><p class="lens">Type-safe TypeScript &amp; the AI SDK</p></div>
+    </div>
+    <p>Right — the question is “TypeScript or Python,” but the real question is: how many languages are you
+    willing to run for one product? You’ve picked Supabase (Deno — TypeScript), Vercel (TypeScript
+    first-class), and a landing page. Python buys you nothing here and costs you a second dependency tree,
+    a second deploy story, and a whole class of errors Zod would have caught at the boundary.</p>
+    <p>Architecture: <strong>one Next.js app</strong> — dashboard, landing page, API routes — on Vercel. The Gmail
+    poller is a Supabase Edge Function scheduled by pg_cron, also TypeScript, so the message type flows from
+    poller → audit engine → UI without a single <code>as any</code>.</p>
+    <p>The AI piece: Vercel AI SDK, <code>generateObject</code> with the Gemini provider, output validated by a Zod
+    schema — Bill, RateCon, POD. If the extractor returns <code>arrivalTime: "TBD"</code>, you don’t find out when
+    the boss sees a wrong number — Zod tells you at the boundary. Make illegal states unrepresentable: a
+    verdict is <code>FAKE_FEE | LEGIT_FEE | NEEDS_HUMAN</code>, and the UI can’t render a state that doesn’t exist.</p>
+    <p class="pull">And workflows &gt; agents — this is four steps: read mail → extract → compare → alert. No tool
+    loop, no planner, no “agent” that decides to do something else at 2am. Ship the workflow.</p>
+  </div>
+
+  <!-- Tech With Tim -->
+  <div class="card">
+    <div class="head">
+      <div class="mono m2">TT</div>
+      <div><p class="name">Tech With Tim</p><p class="lens">Python &amp; the pragmatic worker</p></div>
+    </div>
+    <p>I’m the Python voice on this panel, so let me be honest instead of territorial: Python loses here — not
+    because TypeScript is better, but because of where the work runs. Supabase Edge Functions are Deno. They
+    can’t run Python. You’d be adding a second host — Render, Railway, a VPS — for a cron job. On a
+    zero-budget project the cheapest runtime is the one you’re already paying nothing for.</p>
+    <p>Where Python would win: the Google client libraries are more mature, and the LLM tooling ecosystem is
+    still Python-first. But your LLM call is one <code>generateObject</code> — that’s not an ecosystem, that’s an
+    HTTP request.</p>
+    <p>Two warnings before anyone gets excited about “just poll Gmail”: use <code>users.history.list</code> with a
+    stored history ID instead of re-querying the inbox every tick — incremental, cheaper, won’t burn quota
+    re-reading old mail. And make the poller <strong>idempotent</strong> — persist the Gmail message IDs you’ve
+    processed, because a retried tick that double-audits one bill sends the boss two alerts for the same
+    $250 fee, and trust dies on day one.</p>
+    <p class="pull">TypeScript it is. But keep the audit engine a plain, dependency-free module — pure functions in,
+    verdict out, fixtures around it. That’s the part I’d write identically in Python, and it’s the part that
+    must never break.</p>
+  </div>
+
+  <!-- Brad Traversy -->
+  <div class="card">
+    <div class="head">
+      <div class="mono m3">BT</div>
+      <div><p class="name">Brad Traversy</p><p class="lens">Ship-first, no-magic web dev</p></div>
+    </div>
+    <p>Alright, so everyone’s talking type systems and eval frameworks and I just want to know: can we ship
+    the thing?</p>
+    <p>My take: TypeScript/Next.js, yeah — you’re already in that world with Vercel, and the landing page
+    lives in the same repo as the dashboard. One <code>git push</code>, done. But I’ll push back on the AI crowd a
+    little: you don’t need AI SDK wizardry to POST a PDF to Gemini and parse the JSON back. You need a
+    <code>fetch</code>, a schema, and an error handler you actually understand. Every abstraction you add is
+    something you’ll be reading at 2am when a detention audit comes back wrong.</p>
+    <p>The mock-vs-live thing — this is where most demos lie. Fixtures shouldn’t be a separate demo mode
+    with its own code path. Same <code>processEnvelope()</code>, different input: fixture files today, real Gmail
+    messages tomorrow. If your demo only works because it’s special-cased, you don’t have a demo, you have
+    a brochure.</p>
+    <p class="pull">Keep the stack boring on purpose: Next.js + Postgres + a cron tick + one API call. No queues,
+    no Redis, no Kubernetes-shaped career change. Build the ugly working version first, pretty second.</p>
+  </div>
+
+  <!-- Andrej Karpathy -->
+  <div class="card">
+    <div class="head">
+      <div class="mono m4">AK</div>
+      <div><p class="name">Andrej Karpathy</p><p class="lens">LLM system design · Software 3.0</p></div>
+    </div>
+    <p>“Which stack” is downstream of a better question: <strong>where does the fuzzy part end?</strong> This product
+    handles money. LLMs are Software 3.0 — programs written in prompts and context — and that is exactly
+    right for reading a coffee-stained carrier invoice where the arrival time is a scribbled margin note. It is
+    exactly wrong for deciding whether $250 of detention is owed, because that’s arithmetic against a
+    contract, and arithmetic is Software 1.0.</p>
+    <p>So draw one hard line: the LLM extracts into a typed record; pure code issues the verdict. Schema at
+    the boundary, and never let the model see the “is this fee fair” question — it will happily agree with
+    both sides depending on the phrasing.</p>
+    <p>On orchestration: this is a workflow, not an agent. Four deterministic steps. Give it a tool loop and
+    you’re debugging stochastic behavior while your customer’s money is on the line. Agentic engineering —
+    coordinating fallible agents while preserving correctness — starts with <em>not</em> delegating the parts that
+    don’t need fallibility.</p>
+    <p>And the mock-vs-live concern dissolves if the pipeline is a pure function over recorded tapes:
+    <code>process(envelope) → verdict</code>. Your ten synthetic loads are a recording; live Gmail is another
+    recording. Replay is free, tests are free, architecture is identical. Fewest moving parts that satisfy
+    the constraints — Supabase’s scheduled function is already in your path, so it’s the poller; resist
+    inventing a queue.</p>
+  </div>
+
+  <!-- Andrew Ng -->
+  <div class="card">
+    <div class="head">
+      <div class="mono m5">AN</div>
+      <div><p class="name">Andrew Ng</p><p class="lens">ML systems &amp; evaluation discipline</p></div>
+    </div>
+    <p>Before the stack — I want to highlight something this team nearly stepped past: you already have the
+    most valuable artifact in the room, and it isn’t the code. It’s the <strong>golden set</strong>: ten loads, six
+    clean, three with unsupported fees, one legitimate detention you must <em>not</em> dispute. In my experience,
+    the single biggest predictor of teams who execute well on AI products is a disciplined process for evals
+    and error analysis. So I’d build the eval harness in the same commit as the first line of the audit
+    engine: code-based evals — does the verdict match the expected verdict? are the extracted fields exactly
+    right? — run on every change. Let evals, not opinions, guide which component you improve next.</p>
+    <p>On architecture: treat the stack choice as a <strong>reversible two-way door</strong> — what matters is the speed
+    of your feedback loop. You’re a solo builder with Vercel and Supabase already connected; a TypeScript
+    pipeline you can run end-to-end in the preview and evaluate in seconds, deployable without new
+    infrastructure, gives you the fastest loop. Python is a fine door too — but it walks into a colder room.</p>
+    <p>On agent design: you don’t need all four patterns. Tool use, yes — read the mail, read the sheet.
+    Planning and multi-agent collaboration are premature for a four-step pipeline; reflection is unnecessary
+    when the verdict is arithmetic. And keep the human where it matters — draft-for-approval is exactly
+    right: AI assists, the human decides, especially when we’re telling a carrier we won’t pay them.</p>
+    <p class="pull">One free-tier caution from running many of these: log every API call and its latency from day
+    one. Free tiers fail in boring ways — quota exhaustion and cold starts — and you want to see it in a
+    dashboard before your customer does.</p>
+  </div>
+
+  <!-- Chairman's verdict -->
+  <div class="verdict">
+    <span class="badge">Chairman’s verdict</span>
+    <h2>RateCheck MVP — the decision</h2>
+
+    <h3>Where the board agrees</h3>
+    <ul>
+      <li><strong>One language: TypeScript.</strong> Vercel + Supabase (Deno) + the landing page all point the same
+      way; even the Python adviser concedes Python would require a second host on a zero-budget project.</li>
+      <li><strong>The LLM extracts, code decides.</strong> A hard boundary — Gemini reads PDFs into a typed record;
+      pure functions issue the detention verdict. Agreed by all five, from Karpathy’s Software 1.0/3.0 line
+      to Pocock’s Zod schemas.</li>
+      <li><strong>Workflow, not agent.</strong> Four deterministic steps, no tool loops, no multi-agent —
+      “workflows &gt; agents” (Pocock), Karpathy’s refusal to delegate non-fallible work, Ng’s pattern
+      triage.</li>
+      <li><strong>The golden set is the product.</strong> The 10-load eval harness ships in commit one (Ng’s
+      eval discipline; Karpathy’s record/replay).</li>
+      <li><strong>Mock and live share one code path.</strong> Fixture mailbox and notifier implement the same
+      interfaces as Gmail and Slack — “no brochure demos” (Traversy), replayable tapes (Karpathy).</li>
+    </ul>
+
+    <h3>Where the board clashes</h3>
+    <ul>
+      <li><strong>AI SDK vs plain <code>fetch</code>.</strong> Pocock wants <code>generateObject</code> + Zod as the contract;
+      Traversy wants a fetch and an error handler you understand at 2am. Real tension: structured-output
+      validation vs debuggable minimalism.</li>
+      <li><strong>How much toolkit.</strong> Pocock’s fuller stack (AI SDK, ORM, eval runner) against Traversy and
+      Karpathy’s “boring and thin,” with Tim warning against framework lock-in.</li>
+      <li><strong>Python’s ecosystem maturity</strong> (better Google clients, Python-first LLM tooling) vs the cost
+      of a second runtime — argued, and lost, on deployment reality.</li>
+    </ul>
+
+    <h3>Blind spot</h3>
+    <p>The board debated stack and under-weighted the <strong>operations of the money path</strong>: idempotency
+    (dedupe by Gmail message ID — flagged in passing, never elevated), free-tier quota and cold-start
+    visibility (Ng), and an outcome nobody designed for: <strong>uncertain extraction</strong>. The engine needs a
+    <code>NEEDS_HUMAN</code> verdict — never a guess — because a confident wrong answer about money is worse
+    than no answer.</p>
+
+    <h3>The recommendation</h3>
+    <ul>
+      <li><strong>TypeScript end-to-end. One Next.js app on Vercel</strong> — landing page + dashboard + API routes.</li>
+      <li><strong>Supabase</strong> for Postgres, Auth and the audit trail; Gmail poller as a
+      <strong>pg_cron → pg_net → Edge Function</strong> using <code>history.list</code>, idempotent by message ID.</li>
+      <li><strong>Vercel AI SDK <code>generateObject</code> + Gemini free tier</strong>, guarded by Zod schemas —
+      overruling the plain-<code>fetch</code> position, because structured-output validation is precisely the failure
+      mode that costs money; but honoring it by keeping the surface thin: one schema, one call, no agent
+      framework.</li>
+      <li><strong>Pure-TypeScript audit engine</strong> — dependency-free module, the 10-load golden set as its test
+      suite, verdicts <code>FAKE_FEE | LEGIT_FEE | NEEDS_HUMAN</code>.</li>
+      <li><strong>Fixture mailbox/notifier behind the same interfaces</strong> as live Gmail and Slack; preview runs
+      mock, deploy flips one env flag to live.</li>
+      <li><strong>Python: out of the MVP.</strong> Slack webhook + in-app alert inbox; dispute email always drafted
+      for approval.</li>
+    </ul>
+
+    <div class="first-move">
+      <span class="lbl">First move</span>
+      <p>Scaffold the repo: Next.js + Zod contracts + a pure <code>processEnvelope()</code> pipeline + the golden-set
+      eval — and prove correct verdicts on all 10 synthetic loads <em>before</em> writing a single line of Gmail
+      code.</p>
+    </div>
+  </div>
+
+  <div class="footer">RateCheck · Board of Advisers report · Generated 20 Dec 2026 · Free-tier stack only</div>
+</div>
+</body>
+</html>

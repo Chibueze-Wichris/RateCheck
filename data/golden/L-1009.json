@@ -1,0 +1,39 @@
+{
+  "loadId": "L-1009",
+  "envelope": {
+    "messageId": "msg-l-1009",
+    "threadId": "thr-1009",
+    "from": "billing@gatewaylog.com",
+    "subject": "Invoice GL-3390 \u2014 Load L-1009",
+    "receivedAt": "2026-12-14T13:17:00-06:00",
+    "attachments": [
+      {
+        "filename": "GL-3390.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"GL-3390\",\n  \"invoiceDate\": \"2026-12-14\",\n  \"loadId\": \"L-1009\",\n  \"carrierName\": \"Gateway Logistics\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul MEM \\u2192 BNA\",\n      \"amount\": 2150\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 150\n    }\n  ],\n  \"total\": 2300\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1009",
+    "currency": "USD",
+    "linehaul": 2000,
+    "fuel": 150,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1009",
+    "deliveryDate": "2026-12-13",
+    "arrival": "2026-12-13T07:30:00-06:00",
+    "departure": "2026-12-13T08:30:00-06:00",
+    "signedBy": "S. Whitfield"
+  },
+  "expected": {
+    "verdict": "FAKE_FEE",
+    "disputedAmount": 150.0,
+    "note": "Linehaul billed $2,150; signed RateCon says $2,000"
+  }
+}

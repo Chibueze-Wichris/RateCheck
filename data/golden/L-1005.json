@@ -1,0 +1,38 @@
+{
+  "loadId": "L-1005",
+  "envelope": {
+    "messageId": "msg-l-1005",
+    "threadId": "thr-1005",
+    "from": "billing@ironmilelog.com",
+    "subject": "Invoice IM-2205 \u2014 Load L-1005",
+    "receivedAt": "2026-12-13T15:12:00-06:00",
+    "attachments": [
+      {
+        "filename": "IM-2205.bill.json",
+        "contentType": "application/json",
+        "contentText": "{\n  \"invoiceNumber\": \"IM-2205\",\n  \"invoiceDate\": \"2026-12-13\",\n  \"loadId\": \"L-1005\",\n  \"carrierName\": \"Iron Mile Logistics\",\n  \"lineItems\": [\n    {\n      \"code\": \"LINEHAUL\",\n      \"description\": \"Line haul LAX \\u2192 PHX\",\n      \"amount\": 3100\n    },\n    {\n      \"code\": \"FUEL\",\n      \"description\": \"Fuel surcharge\",\n      \"amount\": 185\n    }\n  ],\n  \"total\": 3285\n}"
+      }
+    ]
+  },
+  "rateCon": {
+    "loadId": "L-1005",
+    "currency": "USD",
+    "linehaul": 3100,
+    "fuel": 185,
+    "freeHours": 2,
+    "detentionRatePerHour": 75,
+    "accessorials": [],
+    "signedAt": "2026-12-05"
+  },
+  "pod": {
+    "loadId": "L-1005",
+    "deliveryDate": "2026-12-12",
+    "arrival": "2026-12-12T05:45:00-06:00",
+    "departure": "2026-12-12T07:05:00-06:00",
+    "signedBy": "T. Alvarez"
+  },
+  "expected": {
+    "verdict": "CLEAN",
+    "disputedAmount": 0.0
+  }
+}
