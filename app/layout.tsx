@@ -22,6 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className={`mode-chip ${MODE === "mock" ? "mode-mock" : "mode-live"}`}>
               {MODE === "mock" ? "Mock · fixtures" : "Live · Gmail"}
             </span>
+            <Link href="/slack" className="btn btn-ghost" style={{ padding: "7px 14px", fontSize: 13.5 }}>
+              # ratecheck
+            </Link>
             <Link href="/dashboard" className="btn btn-ghost" style={{ padding: "7px 14px", fontSize: 13.5 }}>
               Dashboard
             </Link>

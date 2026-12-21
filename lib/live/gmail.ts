@@ -1,5 +1,6 @@
 import type { Attachment, Envelope } from "@/lib/contracts";
 import type { Mailbox } from "@/lib/services";
+import type { AuditRecord } from "@/lib/contracts";
 
 /**
  * Live mailbox: Gmail REST API (free tier) via OAuth2 refresh token.
@@ -51,6 +52,33 @@ export class GmailMailbox implements Mailbox {
   async markProcessed(_messageId: string): Promise<void> {
     /* dedupe happens in the audit store (processed_messages) */
   }
+}
+
+/**
+ * Send the approved dispute reply to the carrier — the only place
+ * RateCheck ever sends email, and only after a human approved it
+ * (approveDispute → here). Threading headers keep it in the original
+ * invoice conversation when we have the message ID.
+ */
+export async function sendDisputeEmail(rec: AuditRecord): Promise<void> {
+  if (!rec.draft) throw new Error(`No draft on record ${rec.id}`);
+  const token = await getAccessToken();
+
+  const mime = [
+    `To: ${rec.emailFrom}`,
+    `Subject: ${rec.draft.subject}`,
+    "MIME-Version: 1.0",
+    'Content-Type: text/plain; charset="UTF-8"',
+    "",
+    rec.draft.body,
+  ].join("\r\n");
+
+  const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ raw: Buffer.from(mime, "utf8").toString("base64url") }),
+  });
+  if (!res.ok) throw new Error(`Gmail send failed: ${res.status} ${await res.text()}`);
 }
 
 function collectPdfAttachments(payload: any, out: Attachment[] = []): Attachment[] {

@@ -1,7 +1,13 @@
 import { randomUUID } from "node:crypto";
 import type { AuditRecord, Envelope } from "@/lib/contracts";
 import { auditLoad, buildDraft, buildSlackPayload } from "@/lib/audit/engine";
+import { isMock } from "@/lib/config";
 import type { Services } from "@/lib/services";
+
+/** Slack-style timestamp for mock thread replies: "1766234567.000123" */
+function mockThreadTs() {
+  return `${Math.floor(Date.now() / 1000)}.${String(Math.floor(Math.random() * 1_000_000)).padStart(6, "0")}`;
+}
 
 /**
  * The RateCheck pipeline — four deterministic steps, no agent loop:
@@ -83,6 +89,11 @@ export async function processEnvelope(env: Envelope, deps: Services): Promise<Au
     detention: result.detention,
     draft,
     slackPayload,
+    thread: isMock()
+      ? { channel: "#ratecheck", ts: mockThreadTs(), postedAt: auditedAt }
+      : undefined,
+    approval:
+      result.verdict === "FAKE_FEE" && draft ? { status: "pending" as const } : undefined,
     evidence: { bill, rateCon, pod },
     auditedAt,
   };

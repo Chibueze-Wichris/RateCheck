@@ -121,8 +121,12 @@ export class MemoryAuditStore implements AuditStore {
   }
 }
 
-/** Preview alert inbox: records every alert the Slack webhook *would* receive. */
-export class InAppNotifier implements Notifier {
+/**
+ * Preview transport for Slack: alerts are carried on the record itself
+ * (slackPayload), which the dashboard inbox and the simulated #ratecheck
+ * channel both render. No network in mock mode.
+ */
+export class MockSlackNotifier implements Notifier {
   async send(_payload: SlackPayload, _record: AuditRecord): Promise<void> {
     /* payload already attached to the record by the pipeline; nothing else to do */
   }

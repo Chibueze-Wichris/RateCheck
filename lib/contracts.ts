@@ -102,6 +102,22 @@ export const DraftSchema = z.object({
 });
 export type Draft = z.infer<typeof DraftSchema>;
 
+export const ApprovalSchema = z.object({
+  status: z.enum(["pending", "sent"]),
+  sentAt: z.string().optional(),
+  sentTo: z.string().optional(),
+  /** true when the preview simulated the Gmail send (no live credentials) */
+  simulated: z.boolean().optional(),
+});
+export type Approval = z.infer<typeof ApprovalSchema>;
+
+export const ThreadSchema = z.object({
+  channel: z.string(),
+  ts: z.string(),
+  postedAt: z.string(),
+});
+export type Thread = z.infer<typeof ThreadSchema>;
+
 export const SlackPayloadSchema = z.object({
   text: z.string(),
 });
@@ -123,6 +139,10 @@ export const AuditRecordSchema = z.object({
   detention: DetentionMathSchema.optional(),
   draft: DraftSchema.nullable().default(null),
   slackPayload: SlackPayloadSchema.nullable().default(null),
+  /** the #ratecheck thread reply this audit produced */
+  thread: ThreadSchema.optional(),
+  /** dispute-approval lifecycle: pending → sent (one click from Slack) */
+  approval: ApprovalSchema.optional(),
   evidence: z.object({
     bill: BillSchema,
     rateCon: RateConSchema.nullable(),

@@ -3,7 +3,7 @@ import {
   FixtureDocStore,
   FixtureMailbox,
   FixtureReader,
-  InAppNotifier,
+  MockSlackNotifier,
   MemoryAuditStore,
   goldenFixtures,
   type Services,
@@ -21,7 +21,7 @@ function fresh(): Services & { backing: { audits: Map<string, never>; processed:
     mailbox: new FixtureMailbox(),
     docStore: new FixtureDocStore(),
     store: new MemoryAuditStore(backing),
-    notifier: new InAppNotifier(),
+    notifier: new MockSlackNotifier(),
   };
 }
 

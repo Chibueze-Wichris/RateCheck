@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const STEPS = [
   {
-    h: "Watches Gmail for bills",
-    p: "A scheduled poller picks up new carrier invoices (PDFs) the moment they land — no forwarding, no folders.",
+    h: "Catches bills where they land",
+    p: "Drop a carrier PDF into #ratecheck (or let the Gmail poller pick it up) — the agent audits it and replies in the thread.",
   },
   {
     h: "Finds the RateCon & POD",
@@ -14,8 +14,8 @@ const STEPS = [
     p: "Linehaul, fuel and accessorial charges are compared to the deal. Detention is proven against POD timestamps — arrival, +2 free hours, hourly rate.",
   },
   {
-    h: "Alerts you with proof",
-    p: "A Slack alert flags the fake fee, and a polite, proof-backed dispute draft waits in your inbox for one-click approval.",
+    h: "One click to dispute",
+    p: "The verdict card in Slack shows the money, the math and the evidence — hit Approve & send and the proof-backed reply goes to the carrier.",
   },
 ];
 
@@ -29,8 +29,9 @@ export default function Landing() {
         </h1>
         <p className="lead">
           When a carrier emails a bill 10 days after delivery with a $150–$400 waiting fee, RateCheck
-          verifies it against the signed RateCon and the POD in 30 seconds. Built for US freight brokers
-          and UK hauliers. Runs on entirely free-tier tools.
+          verifies it against the signed RateCon and the POD in 30 seconds — right where your team
+          already works: <strong>Slack, email and Google Sheets</strong>. The AI reads the bills; the
+          rules decide the dollars.
         </p>
         <div className="ctas">
           <Link href="/dashboard" className="btn btn-lg">
@@ -104,8 +105,7 @@ export default function Landing() {
         </div>
 
         <p className="footer-note">
-          RateCheck MVP · entirely free-tier stack: Gmail API · Google Sheets · Gemini free tier · Slack
-          webhooks · Supabase · Vercel
+          RateCheck · an AI integration for Slack, Gmail &amp; Google Sheets · Gemini reads · rules decide
         </p>
       </div>
     </main>

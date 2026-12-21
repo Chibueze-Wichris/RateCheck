@@ -3,7 +3,7 @@ import {
   FixtureDocStore,
   FixtureMailbox,
   FixtureReader,
-  InAppNotifier,
+  MockSlackNotifier,
   MemoryAuditStore,
 } from "@/lib/services";
 
@@ -31,7 +31,7 @@ export function getServices(): Services {
         mailbox: new FixtureMailbox(),
         docStore: new FixtureDocStore(),
         store: new MemoryAuditStore(),
-        notifier: new InAppNotifier(),
+        notifier: new MockSlackNotifier(),
       }
     : buildLiveServices();
 
