@@ -33,7 +33,7 @@ export function RunAuditButton() {
       <button className="btn" onClick={run} disabled={busy}>
         {busy ? "Auditing inbox…" : "Run inbox audit ▸"}
       </button>
-      {msg && <span style={{ fontSize: 13, color: "var(--muted)" }}>{msg}</span>}
+      {msg && <span style={{ fontSize: 13, color: "var(--rc-ink-soft)" }}>{msg}</span>}
     </div>
   );
 }

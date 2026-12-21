@@ -32,10 +32,8 @@ export function ApproveButton({ recordId, email }: { recordId: string; email: st
       <button className="btn" onClick={approve} disabled={busy} style={{ fontSize: 14 }}>
         {busy ? "Sending…" : "👍 Approve & send dispute →"}
       </button>
-      {error && <div style={{ color: "var(--red)", fontSize: 13, marginTop: 6 }}>{error}</div>}
-      <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 6 }}>
-        Sends the proof-backed reply to {email}
-      </div>
+      {error && <div className="rc-slk-err">{error}</div>}
+      <div className="rc-slk-hint">Sends the proof-backed reply to {email}</div>
     </div>
   );
 }

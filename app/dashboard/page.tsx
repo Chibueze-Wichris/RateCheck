@@ -34,7 +34,7 @@ export default async function Dashboard() {
           </p>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-end" }}>
-          <span className="user-chip" style={{ color: "var(--muted)" }}>
+          <span className="user-chip" style={{ color: "var(--rc-ink-soft)" }}>
             {user ? `signed in · ${user.email}` : <a href="/login">sign in</a>}
           </span>
           <RunAuditButton />
@@ -63,7 +63,7 @@ export default async function Dashboard() {
       <div className="card">
         <h3>Carrier bills</h3>
         {records.length === 0 ? (
-          <p style={{ color: "var(--muted)" }}>No bills yet. Hit “Run inbox audit” to process the mailbox.</p>
+          <p style={{ color: "var(--rc-ink-soft)" }}>No bills yet. Hit “Run inbox audit” to process the mailbox.</p>
         ) : (
           <div style={{ overflowX: "auto" }}>
             <table>
@@ -93,7 +93,7 @@ export default async function Dashboard() {
                     <td>
                       <span className={`chip chip-${r.verdict}`}>{r.verdict.replace("_", " ")}</span>
                     </td>
-                    <td style={{ color: "var(--muted)", fontSize: 13.5 }}>{timeShort(r.receivedAt)}</td>
+                    <td style={{ color: "var(--rc-ink-soft)", fontSize: 13.5 }}>{timeShort(r.receivedAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -105,7 +105,7 @@ export default async function Dashboard() {
       <div className="card">
         <h3>Alert inbox · Slack webhook preview</h3>
         {alerts.length === 0 ? (
-          <p style={{ color: "var(--muted)" }}>
+          <p style={{ color: "var(--rc-ink-soft)" }}>
             Nothing to dispute yet. Clean bills stay quiet, by design.
           </p>
         ) : (

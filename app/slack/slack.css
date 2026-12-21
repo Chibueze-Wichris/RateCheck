@@ -1,0 +1,305 @@
+/* ═══ #ratecheck channel · same nocturne identity as landing/dashboard ═══
+   Scoped under .rc-slack; shared globals untouched. */
+
+.rc-slack {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px 64px;
+  font-family: var(--rc-font-text);
+  color: var(--rc-ink);
+  background: var(--rc-canvas);
+  min-height: calc(100vh - 58px);
+}
+
+/* ── channel header ─────────────────────────────────────────────────── */
+.rc-slk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 4px 14px;
+  border-bottom: 1px solid var(--rc-line);
+  margin-bottom: 20px;
+}
+.rc-slk-hash {
+  font-family: var(--rc-font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--rc-accent);
+  line-height: 1;
+}
+.rc-slk-title {
+  font-family: var(--rc-font-display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.rc-slk-sub {
+  font-size: 13px;
+  color: var(--rc-ink-soft);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.rc-slk-status {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(47, 143, 91, 0.16);
+  color: #6fd3a0;
+  border: 1px solid rgba(47, 143, 91, 0.45);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── mock-mode banner ───────────────────────────────────────────────── */
+.rc-slk-banner {
+  background: rgba(245, 165, 36, 0.1);
+  border: 1px solid rgba(245, 165, 36, 0.4);
+  color: var(--rc-ink-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+.rc-slk-banner strong {
+  color: var(--rc-accent);
+}
+
+/* ── messages ───────────────────────────────────────────────────────── */
+.rc-slk-msg {
+  margin-bottom: 34px;
+}
+.rc-slk-row {
+  display: flex;
+  gap: 12px;
+}
+.rc-slk-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.rc-slk-av-bb {
+  background: #46515c;
+  color: var(--rc-ink);
+  font-size: 14px;
+}
+.rc-slk-av-app {
+  background: var(--rc-accent);
+  color: var(--rc-accent-ink);
+  font-size: 15px;
+}
+.rc-slk-who {
+  font-size: 14px;
+  min-width: 0;
+}
+.rc-slk-time {
+  color: var(--rc-ink-soft);
+  font-size: 12px;
+  margin-left: 6px;
+}
+.rc-slk-app-tag {
+  background: rgba(242, 239, 232, 0.1);
+  color: var(--rc-ink-soft);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  margin-left: 6px;
+}
+
+/* file attachment */
+.rc-slk-file {
+  background: var(--rc-surface);
+  border: 1px solid var(--rc-line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 5px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+.rc-slk-file-ico {
+  font-size: 20px;
+  line-height: 1;
+}
+.rc-slk-file-name {
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.rc-slk-file-meta {
+  font-size: 12.5px;
+  color: var(--rc-ink-soft);
+}
+
+/* thread reply */
+.rc-slk-thread {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  margin-left: 26px;
+  padding-left: 26px;
+  border-left: 2px solid var(--rc-line);
+}
+
+/* ── verdict card ───────────────────────────────────────────────────── */
+.rc-slk-card {
+  background: var(--rc-surface);
+  border: 1px solid var(--rc-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 6px;
+  max-width: 620px;
+}
+.rc-slk-card-fake {
+  border-left: 3px solid var(--rc-accent);
+}
+.rc-slk-card-human {
+  border-left: 3px solid var(--rc-red);
+}
+.rc-slk-card-ok {
+  border-left: 3px solid var(--rc-green);
+}
+.rc-slk-verdict {
+  font-family: var(--rc-font-display);
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+.rc-slk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+.rc-slk-k {
+  display: block;
+  color: var(--rc-ink-soft);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.rc-slk-red {
+  color: #f0857a;
+}
+.rc-slk-green {
+  color: #6fd3a0;
+}
+.rc-slk-fails {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--rc-ink-soft);
+}
+.rc-slk-fails li {
+  margin: 3px 0;
+}
+.rc-slk-math {
+  background: #0c0f13;
+  border: 1px solid var(--rc-line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--rc-ink);
+}
+.rc-slk-draft {
+  font-size: 13px;
+  color: var(--rc-ink-soft);
+  margin-bottom: 10px;
+}
+.rc-slk-sent {
+  background: rgba(47, 143, 91, 0.14);
+  border: 1px solid rgba(47, 143, 91, 0.5);
+  color: #6fd3a0;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.rc-slk-sent .rc-slk-sim {
+  font-weight: 400;
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.rc-slk-ev {
+  font-size: 12px;
+  color: var(--rc-ink-soft);
+  margin-top: 10px;
+}
+.rc-slk-ev a {
+  color: var(--rc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* approve button lives inside the card */
+.rc-slack .btn {
+  background: var(--rc-accent);
+  color: var(--rc-accent-ink);
+  border: 0;
+  font-family: var(--rc-font-display);
+  font-weight: 700;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.rc-slack .btn:hover {
+  background: #ffb84d;
+}
+.rc-slack .btn:disabled {
+  opacity: 0.65;
+}
+.rc-slk-err {
+  color: #f0857a;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.rc-slk-hint {
+  font-size: 12px;
+  color: var(--rc-ink-soft);
+  margin-top: 6px;
+}
+
+/* ── composer ───────────────────────────────────────────────────────── */
+.rc-slk-composer {
+  background: var(--rc-surface);
+  border: 1px solid var(--rc-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--rc-ink-soft);
+  font-size: 14.5px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rc-slk-composer-hint {
+  font-size: 12.5px;
+}
+
+@media (max-width: 700px) {
+  .rc-slk-thread {
+    margin-left: 8px;
+    padding-left: 14px;
+  }
+  .rc-slk-status {
+    display: none;
+  }
+  .rc-slk-card {
+    padding: 12px 13px;
+  }
+}
