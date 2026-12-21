@@ -1,0 +1,218 @@
+/* ═══ Dashboard · identity-matched working surface (same nocturne
+   ground, amber accent, Archivo display as the landing) ═══════════
+   Scoped strictly under .rc-dash; shared components keep their
+   global look on every other route. */
+
+.rc-dash {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vh, 3.25rem) 24px 72px;
+  font-family: var(--rc-font-text);
+  color: var(--rc-ink);
+}
+
+.rc-dash h1 {
+  font-family: var(--rc-font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+.rc-dash .subtitle {
+  color: var(--rc-ink-soft);
+  margin: 0.7rem 0 0;
+  max-width: 58ch;
+  font-size: 1.02rem;
+  text-wrap: pretty;
+}
+.rc-dash .user-chip {
+  color: var(--rc-ink-soft);
+}
+.rc-dash .user-chip a {
+  color: var(--rc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── stats: hairline panels ─────────────────────────────────────────── */
+.rc-dash .stats {
+  margin-top: clamp(1.6rem, 4vh, 2.4rem);
+  gap: 0.9rem;
+}
+.rc-dash .stat {
+  background: var(--rc-surface);
+  border: 1px solid var(--rc-line);
+  border-radius: 10px;
+  padding: 1rem 1.2rem 1.1rem;
+}
+.rc-dash .stat .label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rc-ink-soft);
+}
+.rc-dash .stat .value {
+  font-family: var(--rc-font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.rc-dash .stat .value.red {
+  color: #f0857a;
+}
+.rc-dash .stat .value.green {
+  color: #6fd3a0;
+}
+
+/* ── cards ──────────────────────────────────────────────────────────── */
+.rc-dash .card {
+  background: var(--rc-surface);
+  border: 1px solid var(--rc-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.rc-dash .card h3 {
+  font-family: var(--rc-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rc-ink-soft);
+  margin: 0 0 12px;
+}
+
+/* ── audit table ────────────────────────────────────────────────────── */
+.rc-dash table {
+  font-size: 14px;
+}
+.rc-dash th {
+  text-align: left;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rc-ink-soft);
+  padding: 0.7rem 0.7rem;
+  border-bottom: 1px solid var(--rc-line);
+  white-space: nowrap;
+}
+.rc-dash td {
+  padding: 0.8rem 0.7rem;
+  border-bottom: 1px solid var(--rc-line);
+  vertical-align: middle;
+}
+.rc-dash tbody tr:last-child td {
+  border-bottom: 0;
+}
+.rc-dash tbody tr:hover td {
+  background: rgba(242, 239, 232, 0.03);
+}
+.rc-dash td a {
+  color: var(--rc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rc-line);
+}
+.rc-dash td a:hover {
+  color: var(--rc-accent);
+  text-decoration-color: var(--rc-accent);
+}
+.rc-dash .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rc-dash .amt-red {
+  color: #f0857a;
+}
+.rc-dash .rc-muted {
+  color: var(--rc-ink-soft);
+}
+
+/* ── chips (recolored within scope only) ────────────────────────────── */
+.rc-dash .chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.rc-dash .chip-CLEAN {
+  background: rgba(47, 143, 91, 0.16);
+  color: #6fd3a0;
+  border-color: rgba(47, 143, 91, 0.45);
+}
+.rc-dash .chip-LEGIT_FEE {
+  background: rgba(96, 132, 200, 0.16);
+  color: #9dbaf0;
+  border-color: rgba(96, 132, 200, 0.45);
+}
+.rc-dash .chip-FAKE_FEE {
+  background: rgba(245, 165, 36, 0.15);
+  color: var(--rc-accent);
+  border-color: rgba(245, 165, 36, 0.5);
+}
+.rc-dash .chip-NEEDS_HUMAN {
+  background: rgba(216, 64, 47, 0.15);
+  color: #f0857a;
+  border-color: rgba(216, 64, 47, 0.5);
+}
+
+/* ── controls ───────────────────────────────────────────────────────── */
+.rc-dash .btn {
+  background: var(--rc-accent);
+  color: var(--rc-accent-ink);
+  border: 0;
+  font-family: var(--rc-font-display);
+  font-weight: 700;
+  border-radius: 8px;
+}
+.rc-dash .btn:hover {
+  background: #ffb84d;
+  filter: none;
+}
+.rc-dash .btn:disabled {
+  opacity: 0.65;
+}
+
+/* ── alert inbox ────────────────────────────────────────────────────── */
+.rc-dash .alert-item {
+  border-top: 1px dashed var(--rc-line);
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+}
+.rc-dash .alert-item:first-of-type {
+  border-top: 0;
+  margin-top: 0.2rem;
+}
+.rc-dash .alert-item .meta {
+  font-size: 12.5px;
+  color: var(--rc-ink-soft);
+  margin-bottom: 4px;
+}
+.rc-dash .alert-item a {
+  color: var(--rc-accent);
+  text-underline-offset: 4px;
+}
+.rc-dash .alert-item pre {
+  background: #0c0f13;
+  border: 1px solid var(--rc-line);
+  border-radius: 8px;
+  color: #9fd6b2;
+  overflow-x: auto;
+  font-size: 12.5px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .rc-dash .stats {
+    grid-template-columns: 1fr;
+  }
+  .rc-dash .card {
+    overflow-x: auto;
+  }
+}

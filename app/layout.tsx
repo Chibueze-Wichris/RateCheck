@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import "@fontsource-variable/archivo";
+import "@fontsource-variable/geist";
 import "./globals.css";
 import { MODE } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "RateCheck — The Surprise-Fee Catcher",
+  title: "RateCheck · The Surprise-Fee Catcher",
   description:
     "Check every truck bill against the signed RateCon and POD. Catch fake detention and surprise fees before you pay them.",
 };

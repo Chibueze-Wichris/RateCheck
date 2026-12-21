@@ -18,7 +18,7 @@ export function RunAuditButton() {
       setMsg(
         data.processed > 0
           ? `Audited ${data.processed} new bill(s)${data.skipped ? `, skipped ${data.skipped} already processed` : ""}.`
-          : "Inbox is up to date — no new bills."
+          : "Inbox is up to date, no new bills."
       );
       router.refresh();
     } catch (e) {

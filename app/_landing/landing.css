@@ -1,0 +1,1047 @@
+/* ═══ RateCheck landing · chaptered editorial · document world ═══
+   Grounds hard-cut: nocturne dark ↔ lit paper. One hue (sodium amber),
+   two lightnesses keyed to the ground. Transforms and opacity only. */
+
+.landing {
+  font-family: var(--rc-font-text);
+  color: var(--rc-ink);
+  background: var(--rc-canvas);
+  overflow-x: clip;
+}
+
+.landing a {
+  color: inherit;
+}
+
+/* ── grounds ─────────────────────────────────────────────────────────── */
+.rc-ground-dark {
+  background: var(--rc-canvas);
+  color: var(--rc-ink);
+}
+.rc-ground-paper {
+  background: var(--rc-paper);
+  /* restate ink AND color on the same subtree (taste.md) */
+  --rc-ink: var(--rc-paper-ink);
+  --rc-ink-soft: var(--rc-paper-soft);
+  --rc-accent: var(--rc-paper-accent);
+  --rc-line: var(--rc-paper-line);
+  color: var(--rc-ink);
+}
+
+/* ── scenes / reveals ────────────────────────────────────────────────── */
+.rc-scene {
+  position: relative;
+  --sc-p: 0;
+}
+[data-rc-in] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-rc-in].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── shared chapter furniture ────────────────────────────────────────── */
+.rc-chapter {
+  padding: clamp(4.5rem, 11vh, 8.5rem) var(--rc-gutter);
+}
+.rc-intertitle {
+  max-width: 60rem;
+  margin: 0 0 clamp(2rem, 5vh, 3.5rem);
+}
+.rc-intertitle h2 {
+  font-family: var(--rc-font-display);
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+  margin: 0;
+}
+.rc-intertitle .rc-chapter-no {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rc-accent);
+  margin-bottom: 1.25rem; /* space belongs above the heading */
+}
+.rc-intertitle p {
+  margin: 1.5rem 0 0;
+  max-width: 58ch;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--rc-ink-soft);
+  text-wrap: pretty;
+}
+.rc-prose {
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--rc-ink-soft);
+  text-wrap: pretty;
+}
+.rc-prose strong {
+  color: var(--rc-ink);
+}
+
+/* ── folio (chaptered nav) ───────────────────────────────────────────── */
+.rc-folio {
+  position: fixed;
+  left: clamp(10px, 1.6vw, 26px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 11rem;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #e8e4da;
+}
+.rc-folio-num {
+  font-family: var(--rc-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.rc-folio-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  writing-mode: horizontal-tb;
+}
+@media (max-width: 1360px) {
+  .rc-folio {
+    display: none;
+  }
+}
+
+/* ═══ ACT I · TITLE PAGE ═════════════════════════════════════════════ */
+.rc-title {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(4rem, 12vh, 8rem) var(--rc-gutter);
+  overflow: clip;
+}
+.rc-title-planes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rc-plane-rules {
+  position: absolute;
+  inset: -6% 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 47px,
+    rgba(242, 239, 232, 0.05) 47px,
+    rgba(242, 239, 232, 0.05) 48px
+  );
+  transform: translateY(calc(var(--sc-p) * 34px));
+}
+.rc-plane-ghost {
+  position: absolute;
+  right: -2vw;
+  bottom: 4vh;
+  font-family: var(--rc-font-display);
+  font-size: clamp(6rem, 18vw, 16rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: rgba(242, 239, 232, 0.045);
+  transform: translateY(calc(var(--sc-p) * -46px));
+  user-select: none;
+}
+.rc-title-rule {
+  position: absolute;
+  left: var(--rc-gutter);
+  right: var(--rc-gutter);
+  bottom: clamp(2rem, 6vh, 4rem);
+  height: 2px;
+  background: linear-gradient(to right, var(--rc-accent) 0 22%, rgba(242, 239, 232, 0.14) 22% 100%);
+  transform: translateY(calc(var(--sc-p) * -40px));
+}
+.rc-title-copy {
+  position: relative;
+  max-width: 62rem;
+}
+.rc-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rc-accent);
+  margin: 0 0 1.5rem;
+}
+.rc-title h1 {
+  font-family: var(--rc-font-display);
+  font-size: clamp(2.5rem, 6.2vw, 5.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin: 0 0 1.75rem;
+  max-width: 17ch;
+}
+.rc-stand {
+  max-width: 58ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--rc-ink-soft);
+  text-wrap: pretty;
+  margin: 0 0 2.25rem;
+}
+.rc-run {
+  display: inline-block;
+  font-family: var(--rc-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--rc-accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.rc-run:hover {
+  color: var(--rc-ink);
+}
+.rc-run:focus-visible {
+  outline: 2px solid var(--rc-accent);
+  outline-offset: 4px;
+}
+
+/* ═══ CHAPTER I · RECOGNITION (dark) ════════════════════════════════ */
+.rc-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+@media (max-width: 860px) {
+  .rc-spread {
+    grid-template-columns: 1fr;
+  }
+}
+.rc-inbox {
+  border-top: 1px solid var(--rc-line);
+}
+.rc-inbox-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 1.5rem;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--rc-line);
+  align-items: baseline;
+}
+.rc-inbox-row .rc-inbox-from {
+  font-size: 0.95rem;
+  color: var(--rc-ink);
+}
+.rc-inbox-row .rc-inbox-sub {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: var(--rc-ink-soft);
+}
+.rc-inbox-row .rc-inbox-amt {
+  grid-row: 1 / span 2;
+  font-family: var(--rc-font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--rc-ink);
+}
+.rc-inbox-row:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.rc-inbox-row:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.rc-inbox-row:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+/* ═══ CHAPTER II · TENSION (paper) ══════════════════════════════════ */
+.rc-fee {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+@media (max-width: 860px) {
+  .rc-fee {
+    grid-template-columns: 1fr;
+  }
+}
+.rc-fee-figure {
+  margin: 0;
+}
+.rc-fee-range {
+  font-family: var(--rc-font-display);
+  font-size: clamp(3.6rem, 11vw, 8.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--rc-ink);
+  font-variant-numeric: tabular-nums;
+}
+.rc-fee-range .rc-fee-dash {
+  color: var(--rc-accent);
+}
+.rc-fee-cap {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--rc-ink-soft);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.rc-fee-card {
+  background: #fff;
+  border: 1px solid var(--rc-paper-line);
+  box-shadow: 0 18px 40px -24px rgba(23, 19, 14, 0.45);
+  padding: 1.5rem 1.6rem;
+  transform: translateY(calc((1 - var(--sc-p)) * 26px));
+}
+.rc-fee-card h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--rc-font-display);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.rc-fee-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--rc-paper-soft);
+  text-wrap: pretty;
+}
+.rc-fee-card .rc-fee-quote {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--rc-paper-line);
+  font-size: 0.9rem;
+  color: var(--rc-paper-ink);
+}
+
+/* ═══ CHAPTER III · TURN (dark) ═════════════════════════════════════ */
+.rc-turn {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .rc-turn {
+    grid-template-columns: 1fr;
+  }
+}
+.rc-docs {
+  position: relative;
+  min-height: 24rem;
+}
+.rc-doc {
+  position: absolute;
+  width: min(20rem, 78%);
+  background: var(--rc-paper);
+  color: var(--rc-paper-ink);
+  border: 1px solid var(--rc-paper-line);
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+  padding: 1.25rem 1.35rem;
+}
+.rc-doc h4 {
+  margin: 0 0 0.85rem;
+  font-family: var(--rc-font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+.rc-doc .kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--rc-paper-line);
+}
+.rc-doc .kv:last-child {
+  border-bottom: 0;
+}
+.rc-doc .kv span:last-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rc-doc-ratecon {
+  top: 0;
+  left: 0;
+  transform: translateY(calc(var(--sc-p) * -34px)) rotate(-1.4deg);
+  z-index: 1;
+}
+.rc-doc-pod {
+  right: 0;
+  bottom: 0;
+  transform: translateY(calc(var(--sc-p) * -74px)) rotate(1.6deg);
+  z-index: 2;
+}
+.rc-turn-copy {
+  justify-self: end;
+}
+@media (max-width: 860px) {
+  .rc-turn-copy {
+    justify-self: start;
+  }
+  .rc-docs {
+    min-height: 21rem;
+  }
+}
+
+/* ═══ INTERTITLE SILENCE (before the peak) ══════════════════════════ */
+.rc-silence {
+  padding: clamp(5rem, 16vh, 10rem) var(--rc-gutter);
+  text-align: left;
+}
+.rc-silence h2 {
+  font-family: var(--rc-font-display);
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.rc-silence .rc-chapter-no {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rc-accent);
+  margin-bottom: 1.25rem;
+}
+.rc-silence p {
+  margin: 1.5rem 0 0;
+  color: var(--rc-ink-soft);
+  font-size: 1.05rem;
+  max-width: 46ch;
+}
+
+/* ═══ ACT IV · THE CLOCK (peak, pinned) ═════════════════════════════ */
+.rc-clock {
+  height: 320vh;
+}
+.rc-clock-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vh, 4rem) var(--rc-gutter);
+}
+.rc-clock-frame {
+  margin: 0;
+  width: min(46rem, 100%);
+}
+.rc-clock-caption {
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--rc-ink-soft);
+  text-align: left;
+}
+
+/* the bill artifact: a brighter sheet resting on the paper ground */
+.rc-bill {
+  position: relative;
+  background: #fcfaf4;
+  color: var(--rc-paper-ink);
+  border: 1px solid var(--rc-paper-line);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.85);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  transform: translateY(calc((1 - min(var(--sc-p), 0.12)) * 30px));
+  transition: box-shadow 0.3s ease;
+}
+.rc-bill-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid var(--rc-paper-ink);
+  margin-bottom: 0.5rem;
+}
+.rc-bill-head strong {
+  display: block;
+  font-family: var(--rc-font-display);
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+.rc-bill-sub {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--rc-paper-soft);
+  margin-top: 2px;
+}
+.rc-bill-tag {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rc-paper-accent);
+  margin-bottom: 4px;
+}
+.rc-bill-due {
+  text-align: right;
+}
+.rc-bill-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rc-line {
+  display: grid;
+  grid-template-columns: 1.4rem 7.5rem 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.72rem 0;
+  border-bottom: 1px dashed var(--rc-paper-line);
+  font-size: 0.95rem;
+  opacity: 0.4;
+  transform: translateX(-6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.rc-line-code {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+}
+.rc-line-desc {
+  color: var(--rc-paper-soft);
+}
+.rc-line-amt {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.rc-line-state::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--rc-paper-soft);
+  border-radius: 50%;
+}
+.tick-1 .rc-line:nth-child(1),
+.tick-2 .rc-line:nth-child(2) {
+  opacity: 1;
+  transform: none;
+}
+.tick-1 .rc-line:nth-child(1) .rc-line-state::before,
+.tick-2 .rc-line:nth-child(2) .rc-line-state::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  background: var(--rc-green);
+  border-color: var(--rc-green);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+.flag-det .rc-line-det {
+  opacity: 1;
+  transform: none;
+  background: rgba(245, 165, 36, 0.14);
+  margin: 0 -0.6rem;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+.flag-det .rc-line-det .rc-line-state::before {
+  content: "!";
+  display: grid;
+  place-items: center;
+  background: var(--rc-paper-accent);
+  border-color: var(--rc-paper-accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 50%;
+}
+.flag-det .rc-line-det .rc-line-amt {
+  color: var(--rc-paper-accent);
+}
+
+/* pod + clock */
+.rc-bill-pod {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem;
+  background: #f6f2e9;
+  border: 1px solid var(--rc-paper-line);
+}
+.rc-pod-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  font-size: 0.9rem;
+  color: var(--rc-paper-soft);
+  font-variant-numeric: tabular-nums;
+}
+.rc-pod-row strong {
+  color: var(--rc-paper-ink);
+}
+.rc-clockbar {
+  position: relative;
+  height: 10px;
+  background: #e4ddcd;
+  margin-top: 0.9rem;
+  border-radius: 2px;
+  overflow: visible;
+}
+.rc-clockbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0; /* 2 free hours = left half of the 4h span */
+  background: rgba(47, 143, 91, 0.35);
+}
+.rc-clockbar-free {
+  position: absolute;
+  left: 0;
+  top: -1.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rc-green);
+}
+.rc-clockbar-marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 18px;
+  background: var(--rc-paper-ink);
+  transform: translateX(-2px);
+}
+.rc-clock-readout {
+  margin-top: 0.7rem;
+  font-family: var(--rc-font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.rc-clock-readout span {
+  display: block;
+  font-family: var(--rc-font-text);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rc-paper-soft);
+  margin-top: 6px;
+}
+
+/* math: space stays reserved (no height animation), items fade + rise */
+.rc-bill-math {
+  margin-top: 1.1rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.math-in .rc-bill-math {
+  opacity: 1;
+  transform: none;
+}
+.rc-math-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  font-size: 0.92rem;
+  border-bottom: 1px dashed var(--rc-paper-line);
+  font-variant-numeric: tabular-nums;
+}
+.rc-math-strong {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.rc-math-strong:last-child span:last-child {
+  color: var(--rc-paper-accent);
+}
+
+/* the stamp */
+.rc-stamp {
+  position: absolute;
+  right: clamp(0.8rem, 3vw, 2.2rem);
+  bottom: clamp(0.8rem, 3vw, 1.8rem);
+  border: 3px double var(--rc-red);
+  color: var(--rc-red);
+  padding: 0.55rem 1rem 0.6rem;
+  text-align: center;
+  transform: rotate(-8deg) scale(1.6);
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
+  background: rgba(237, 232, 220, 0.85);
+  pointer-events: none;
+}
+.stamped .rc-stamp {
+  opacity: 1;
+  transform: rotate(-8deg) scale(1);
+}
+.rc-stamp-word {
+  display: block;
+  font-family: var(--rc-font-display);
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.rc-stamp-amt {
+  display: block;
+  font-family: var(--rc-font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+}
+.rc-stamp-note {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ═══ CHAPTER V · PROOF (dark) ══════════════════════════════════════ */
+.rc-proof {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .rc-proof {
+    grid-template-columns: 1fr;
+  }
+}
+.rc-thread {
+  background: var(--rc-surface);
+  border: 1px solid var(--rc-line);
+  padding: 1.4rem 1.5rem;
+}
+.rc-thread-upload {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--rc-line);
+}
+.rc-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-family: var(--rc-font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--rc-accent-ink);
+  background: var(--rc-accent);
+  flex: none;
+}
+.rc-avatar-bb {
+  background: #46515c;
+  color: var(--rc-ink);
+}
+.rc-thread-upload strong {
+  display: block;
+  font-size: 0.95rem;
+}
+.rc-thread-upload span {
+  font-size: 0.8rem;
+  color: var(--rc-ink-soft);
+}
+.rc-thread-card {
+  margin-top: 1.1rem;
+  margin-left: 1.6rem;
+  border: 1px solid var(--rc-line);
+  border-left: 3px solid var(--rc-accent);
+  background: var(--rc-canvas);
+  padding: 1.15rem 1.25rem;
+}
+.rc-thread-card .rc-card-verdict {
+  font-family: var(--rc-font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.65rem;
+}
+.rc-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.6rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+.rc-card-grid .rc-card-k {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rc-ink-soft);
+  margin-bottom: 2px;
+}
+.rc-card-grid strong {
+  font-variant-numeric: tabular-nums;
+}
+.rc-card-math {
+  font-size: 0.85rem;
+  color: var(--rc-ink-soft);
+  border-top: 1px dashed var(--rc-line);
+  padding-top: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.95rem;
+}
+.rc-card-approve {
+  display: inline-block;
+  background: var(--rc-accent);
+  color: var(--rc-accent-ink);
+  font-family: var(--rc-font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.rc-card-approve:hover {
+  filter: brightness(1.08);
+}
+.rc-card-approve:focus-visible {
+  outline: 2px solid var(--rc-accent);
+  outline-offset: 3px;
+}
+
+/* ═══ CHAPTER VI · COMMITMENT (paper) + COLOPHON (dark) ═════════════ */
+.rc-offer {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+@media (max-width: 860px) {
+  .rc-offer {
+    grid-template-columns: 1fr;
+  }
+}
+.rc-offer-name {
+  font-family: var(--rc-font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+.rc-pricing {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rc-line);
+}
+.rc-pricing li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 0.15rem;
+  border-bottom: 1px solid var(--rc-line);
+  align-items: baseline;
+}
+.rc-pricing .rc-price {
+  font-family: var(--rc-font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.rc-pricing .rc-price-note {
+  font-size: 0.88rem;
+  color: var(--rc-ink-soft);
+  text-align: right;
+}
+.rc-offer-cta {
+  margin-top: 2rem;
+}
+
+.rc-colophon {
+  padding: clamp(3.5rem, 9vh, 6rem) var(--rc-gutter) clamp(2.5rem, 6vh, 4rem);
+  border-top: 1px solid var(--rc-line);
+}
+.rc-colophon-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.rc-colophon-mark {
+  font-family: var(--rc-font-display);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+}
+.rc-colophon-tag {
+  color: var(--rc-ink-soft);
+  font-size: 0.95rem;
+  margin: 0 0 1.25rem;
+}
+.rc-colophon-links {
+  display: flex;
+  gap: 1.6rem;
+  font-size: 0.92rem;
+}
+.rc-colophon-links a {
+  color: var(--rc-ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rc-colophon-links a:hover {
+  color: var(--rc-accent);
+}
+.rc-colophon-fine {
+  max-width: 72rem;
+  margin: 2.5rem auto 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rc-line);
+  font-size: 0.8rem;
+  color: var(--rc-ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+}
+
+/* ═══ reduced motion: static final frames, no pin space ═════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .rc-clock {
+    height: auto;
+  }
+  .rc-clock-stage {
+    position: static;
+    height: auto;
+    padding-top: clamp(3rem, 8vh, 5rem);
+    padding-bottom: clamp(3rem, 8vh, 5rem);
+  }
+  .rc-bill,
+  [data-rc-in],
+  .rc-line,
+  .rc-bill-math,
+  .rc-stamp,
+  .rc-doc,
+  .rc-fee-card,
+  .rc-plane-rules,
+  .rc-plane-ghost,
+  .rc-title-rule {
+    transform: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+  .rc-stamp {
+    transform: rotate(-8deg) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ═══ mobile art direction ═════════════════════════════════════════ */
+@media (max-width: 700px) {
+  .rc-title {
+    min-height: 86vh;
+    padding-top: clamp(3.5rem, 10vh, 5rem);
+  }
+  .rc-title h1 {
+    font-size: clamp(2.15rem, 9vw, 3.1rem); /* step the hero down one rung */
+  }
+  .rc-plane-ghost {
+    font-size: clamp(5rem, 30vw, 9rem);
+    bottom: 10vh;
+    opacity: 0.7;
+  }
+  .rc-chapter {
+    padding-top: clamp(3.5rem, 9vh, 5.5rem);
+    padding-bottom: clamp(3.5rem, 9vh, 5.5rem);
+  }
+  .rc-clock {
+    height: 260vh;
+  }
+  .rc-clock-stage {
+    padding-left: 12px;
+    padding-right: 12px;
+    align-items: center;
+    padding-top: 4vh;
+    padding-bottom: 4vh;
+  }
+  .rc-bill {
+    padding: 1rem 1.05rem;
+  }
+  .rc-bill-head strong {
+    font-size: 1.05rem;
+  }
+  .rc-line {
+    grid-template-columns: 1.2rem 5.6rem 1fr auto;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+  .rc-bill-pod {
+    padding: 0.75rem 0.85rem;
+    margin-top: 0.8rem;
+  }
+  .rc-clock-readout {
+    font-size: 1.5rem;
+  }
+  .rc-bill-math {
+    margin-top: 0.8rem;
+  }
+  .rc-math-row {
+    font-size: 0.84rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+  .rc-stamp {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.35rem 0.6rem;
+  }
+  .rc-stamp-word {
+    font-size: 1.15rem;
+  }
+  .rc-fee-range {
+    font-size: clamp(3rem, 16vw, 4.6rem);
+  }
+  .rc-thread-card {
+    margin-left: 0;
+  }
+  .rc-docs {
+    min-height: 19rem;
+  }
+  .rc-doc {
+    width: min(17rem, 84%);
+    padding: 1rem 1.1rem;
+  }
+}

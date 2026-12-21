@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^2.0.0",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
     "@supabase/ssr": "^0.6.0",
     "@supabase/supabase-js": "^2.49.0",
     "ai": "^5.0.0",

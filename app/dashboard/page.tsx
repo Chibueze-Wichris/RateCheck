@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ensureSeeded, getServices } from "@/lib/config";
 import { getCurrentUser } from "@/lib/auth";
 import { RunAuditButton } from "./RunAuditButton";
+import "./dashboard.css";
 
 export const dynamic = "force-dynamic";
 
@@ -24,10 +25,10 @@ export default async function Dashboard() {
   const alerts = records.filter((r) => r.slackPayload);
 
   return (
-    <main className="page">
+    <main className="rc-dash">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 14 }}>
         <div>
-          <h1>Billing Boss dashboard</h1>
+          <h1>RateCheck dashboard</h1>
           <p className="subtitle">
             Every bill in the inbox, audited against the signed deal and the delivery slip.
           </p>
@@ -62,7 +63,7 @@ export default async function Dashboard() {
       <div className="card">
         <h3>Carrier bills</h3>
         {records.length === 0 ? (
-          <p style={{ color: "var(--muted)" }}>No bills yet — hit “Run inbox audit” to process the mailbox.</p>
+          <p style={{ color: "var(--muted)" }}>No bills yet. Hit “Run inbox audit” to process the mailbox.</p>
         ) : (
           <div style={{ overflowX: "auto" }}>
             <table>
@@ -83,11 +84,11 @@ export default async function Dashboard() {
                     <td>
                       <Link href={`/dashboard/loads/${r.id}`}>{r.loadId}</Link>
                     </td>
-                    <td>{r.carrierName ?? "—"}</td>
+                    <td>{r.carrierName ?? <span className="rc-muted">not named</span>}</td>
                     <td>{r.invoiceNumber}</td>
                     <td className="num">{money(r.billedTotal)}</td>
                     <td className={`num ${r.disputedAmount > 0 ? "amt-red" : ""}`}>
-                      {r.disputedAmount > 0 ? money(r.disputedAmount) : "—"}
+                      {r.disputedAmount > 0 ? money(r.disputedAmount) : <span className="rc-muted">$0.00</span>}
                     </td>
                     <td>
                       <span className={`chip chip-${r.verdict}`}>{r.verdict.replace("_", " ")}</span>
@@ -105,7 +106,7 @@ export default async function Dashboard() {
         <h3>Alert inbox · Slack webhook preview</h3>
         {alerts.length === 0 ? (
           <p style={{ color: "var(--muted)" }}>
-            Nothing to dispute yet — clean bills stay quiet, by design.
+            Nothing to dispute yet. Clean bills stay quiet, by design.
           </p>
         ) : (
           alerts.map((r) => (
