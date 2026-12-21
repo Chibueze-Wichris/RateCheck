@@ -24,7 +24,7 @@ Boss clicks "Approve & send dispute" → Gmail reply goes to the carrier
 ```
 
 Everything also surfaces on the web side: the **dashboard** (audit console + alert inbox) and the
-**landing page** (Free 10-Load Money-Leak Check, $299/£249 pricing).
+**landing page** (10-Load Money-Leak Check, $299/£249 pricing).
 
 ## Quick start (preview — simulated Slack, no credentials)
 
@@ -105,6 +105,6 @@ Regenerate fixtures: `python3 scripts/gen_fixtures.py`
 
 - **US $299/mo** · **UK £249/mo** — up to 500 loads
 - **$799–$1,999/mo** — larger teams
-- Land first customers with the **Free 10-Load Money-Leak Check**
+- Land first customers with the **10-Load Money-Leak Check**
 
 Board decision report: `board-report.html`

@@ -35,7 +35,7 @@ export default function Landing() {
         </p>
         <div className="ctas">
           <Link href="/dashboard" className="btn btn-lg">
-            Run the Free 10-Load Money-Leak Check →
+            Run the 10-Load Money-Leak Check →
           </Link>
           <a href="#how" className="btn btn-lg btn-outline">
             How it works
@@ -60,14 +60,14 @@ export default function Landing() {
           style={{ marginTop: 36, display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center", justifyContent: "space-between" }}
         >
           <div style={{ minWidth: 260 }}>
-            <h3 style={{ marginBottom: 6 }}>Free 10-Load Money-Leak Check</h3>
+            <h3 style={{ marginBottom: 6 }}>10-Load Money-Leak Check</h3>
             <p style={{ margin: 0, color: "var(--muted)", fontSize: 15 }}>
               Forward 10 old truck bills. We show you the exact dollars you overpaid — in 3 minutes,
               no commitment.
             </p>
           </div>
           <Link href="/dashboard" className="btn">
-            Start the free check →
+            Start the check →
           </Link>
         </div>
 
