@@ -28,9 +28,10 @@ changes only grammar and world will fail it.
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
+| ratecheck-landing (RateCheck surprise-fee catcher) | Chaptered editorial | Fixed margin folio: roman numeral + chapter title, difference blend, hidden below 1360px | Title page: layered type planes (ruled grid, ghost invoice numeral, amber rule), no scroll cue | 6 chapters, intertitle plates, ~300vh pinned peak at chapter IV | Colophon footer (mark, tagline, running CTA, fine print) | Self-auditing bill: invoice ticks itself, POD clock runs 08:00 to 09:15 inside free time, math assembles, DISPUTED stamp with real dollar count | Document world: paper, bills, type, zero photos | 3000 |
 
-*(empty: your first build has nothing to clear, so build whatever the interview
-points at. From the second onwards, this table is the constraint.)*
+*First row: nothing to clear. From the second build on, differ from this row on
+at least 4 of the 6 dimensions.*
 
 ---
 
@@ -41,7 +42,9 @@ reusing: a grammar, a nav treatment, a close pattern, a signature move, an
 act-count-and-length band. The shared columns are what the next build inherits
 as a constraint, so writing them down is the whole point.
 
-Nothing is taken yet.
+- **ratecheck-landing** claims: the chaptered-editorial grammar with
+  margin-folio nav; the self-auditing-bill signature; the colophon close; the
+  act shape of 6 chapters with a ~300vh pinned verdict peak.
 
 ---
 
