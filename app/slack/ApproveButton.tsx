@@ -1,12 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 
-export function ApproveButton({ recordId, email }: { recordId: string; email: string }) {
+interface Props {
+  recordId: string;
+  email: string;
+  draftSubject: string;
+  /** True when THIS serverless instance already has the record marked sent. */
+  serverSent: boolean;
+}
+
+const keyFor = (id: string) => `rc-dispute-sent:${id}`;
+
+/**
+ * The Approve button owns its "sent" state in two places:
+ *  - server state (serverSent), when the page's instance knows about it
+ *  - localStorage, because on Vercel the approve call and the #ratecheck
+ *    page render run in SEPARATE instances with separate memory. The browser
+ *    remembers the click so the green confirmation survives a reload even
+ *    when the page instance hasn't seen it.
+ */
+export function ApproveButton({ recordId, email, draftSubject, serverSent }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(serverSent);
+
+  useEffect(() => {
+    if (serverSent) {
+      setSent(true);
+      return;
+    }
+    try {
+      if (localStorage.getItem(keyFor(recordId)) === "1") setSent(true);
+    } catch {
+      /* storage unavailable: rely on server state only */
+    }
+  }, [recordId, serverSent]);
 
   async function approve() {
     setBusy(true);
@@ -19,6 +50,12 @@ export function ApproveButton({ recordId, email }: { recordId: string; email: st
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "approval failed");
+      try {
+        localStorage.setItem(keyFor(recordId), "1");
+      } catch {
+        /* ignore */
+      }
+      setSent(true);
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : "approval failed");
@@ -27,8 +64,22 @@ export function ApproveButton({ recordId, email }: { recordId: string; email: st
     }
   }
 
+  if (sent) {
+    return (
+      <div>
+        <div className="rc-slk-sent">
+          ✅ Dispute sent to {email}
+          <span className="rc-slk-sim"> · simulated in preview</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div>
+      <div className="rc-slk-draft">
+        📝 Draft ready: <em>“{draftSubject}”</em>
+      </div>
       <button className="btn" onClick={approve} disabled={busy} style={{ fontSize: 14 }}>
         {busy ? "Sending…" : "👍 Approve & send dispute →"}
       </button>

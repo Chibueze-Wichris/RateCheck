@@ -147,23 +147,13 @@ export default async function SlackChannel() {
                     </div>
                   )}
 
-                  {r.verdict === "FAKE_FEE" && r.draft && !sent && (
-                    <div className="rc-slk-draft">
-                      📝 Draft ready: <em>“{r.draft.subject}”</em>
-                    </div>
-                  )}
-
-                  {r.verdict === "FAKE_FEE" && r.draft && sent && (
-                    <div className="rc-slk-sent">
-                      ✅ Dispute sent to {r.approval?.sentTo}
-                      {r.approval?.simulated && (
-                        <span className="rc-slk-sim"> · simulated in preview</span>
-                      )}
-                    </div>
-                  )}
-
-                  {r.verdict === "FAKE_FEE" && r.draft && !sent && (
-                    <ApproveButton recordId={r.id} email={r.emailFrom} />
+                  {r.verdict === "FAKE_FEE" && r.draft && (
+                    <ApproveButton
+                      recordId={r.id}
+                      email={r.approval?.sentTo ?? r.emailFrom}
+                      draftSubject={r.draft.subject}
+                      serverSent={sent}
+                    />
                   )}
 
                   <div className="rc-slk-ev">

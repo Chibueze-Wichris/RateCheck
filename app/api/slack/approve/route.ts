@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServices, isMock } from "@/lib/config";
+import { ensureSeeded, getServices, isMock } from "@/lib/config";
 import { approveDispute, ApprovalError } from "@/lib/approval";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +13,10 @@ export async function POST(req: Request) {
   if (!isMock()) {
     return NextResponse.json({ error: "live mode approves via Slack interactions" }, { status: 400 });
   }
+  // Serverless instances have separate memory: seed this one before looking
+  // up the record, or a cold instance answers 404 for a bill another
+  // instance already seeded.
+  await ensureSeeded();
   try {
     const { recordId } = await req.json();
     if (!recordId || typeof recordId !== "string") {

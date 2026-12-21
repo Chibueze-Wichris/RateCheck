@@ -1,8 +1,21 @@
-import { randomUUID } from "node:crypto";
 import type { AuditRecord, Envelope } from "@/lib/contracts";
 import { auditLoad, buildDraft, buildSlackPayload } from "@/lib/audit/engine";
 import { isMock } from "@/lib/config";
 import type { Services } from "@/lib/services";
+
+/**
+ * Stable 8-hex suffix (FNV-1a over the messageId) so the same bill gets the
+ * same record id in every serverless instance and every re-seed. Random ids
+ * broke cross-instance lookups on Vercel (approve/detail 404s).
+ */
+function shortHash(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
 
 /** Slack-style timestamp for mock thread replies: "1766234567.000123" */
 function mockThreadTs() {
@@ -24,7 +37,7 @@ export async function processEnvelope(env: Envelope, deps: Services): Promise<Au
   const pod = await deps.docStore.getPod(bill.loadId);
 
   const auditedAt = new Date().toISOString();
-  const id = `audit-${bill.loadId}-${randomUUID().slice(0, 8)}`;
+  const id = `audit-${bill.loadId}-${shortHash(env.messageId)}`;
 
   if (!rateCon) {
     // No signed deal found — never guess, hand it to a human.

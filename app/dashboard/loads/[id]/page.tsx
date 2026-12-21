@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getServices } from "@/lib/config";
+import { ensureSeeded, getServices } from "@/lib/config";
 import { fmt } from "@/lib/audit/engine";
 import type { AuditRecord, CheckStatus } from "@/lib/contracts";
 import { CopyButton } from "./CopyButton";
@@ -17,6 +17,7 @@ const CHIP: Record<CheckStatus, string> = {
 
 export default async function LoadDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  await ensureSeeded(); // cold serverless instance → seed before the lookup
   const record: AuditRecord | null = await getServices().store.get(id);
   if (!record) notFound();
 
