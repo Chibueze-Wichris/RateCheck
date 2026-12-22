@@ -8,7 +8,7 @@ import type { Services } from "@/lib/services";
  * same record id in every serverless instance and every re-seed. Random ids
  * broke cross-instance lookups on Vercel (approve/detail 404s).
  */
-function shortHash(s: string): string {
+export function shortHash(s: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);
@@ -18,7 +18,7 @@ function shortHash(s: string): string {
 }
 
 /** Slack-style timestamp for mock thread replies: "1766234567.000123" */
-function mockThreadTs() {
+export function mockThreadTs() {
   return `${Math.floor(Date.now() / 1000)}.${String(Math.floor(Math.random() * 1_000_000)).padStart(6, "0")}`;
 }
 

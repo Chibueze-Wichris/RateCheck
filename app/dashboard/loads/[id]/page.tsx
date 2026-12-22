@@ -4,6 +4,8 @@ import { ensureSeeded, getServices } from "@/lib/config";
 import { fmt } from "@/lib/audit/engine";
 import type { AuditRecord, CheckStatus } from "@/lib/contracts";
 import { CopyButton } from "./CopyButton";
+import { RecordActions } from "./RecordActions";
+import "../../dashboard.css";
 
 export const dynamic = "force-dynamic";
 
@@ -59,8 +61,26 @@ export default async function LoadDetail({ params }: { params: Promise<{ id: str
             {new Date(record.receivedAt).toLocaleString()}
           </p>
         </div>
-        <div style={{ textAlign: "right", fontSize: 14, color: "var(--muted)" }}>
-          audited {new Date(record.auditedAt).toLocaleTimeString()}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-end",
+            gap: 8,
+            fontSize: 14,
+            color: "var(--muted)",
+          }}
+        >
+          <span>audited {new Date(record.auditedAt).toLocaleTimeString()}</span>
+          <RecordActions
+            id={record.id}
+            loadId={record.loadId}
+            invoiceNumber={record.invoiceNumber}
+            carrierName={record.carrierName}
+            billedTotal={record.billedTotal}
+            disputedAmount={record.disputedAmount}
+            verdict={record.verdict}
+          />
         </div>
       </div>
 

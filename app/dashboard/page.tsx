@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ensureSeeded, getServices } from "@/lib/config";
 import { getCurrentUser } from "@/lib/auth";
 import { RunAuditButton } from "./RunAuditButton";
+import { AddBillButton } from "./AddBillButton";
 import "./dashboard.css";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,8 @@ export default async function Dashboard() {
           <RunAuditButton />
         </div>
       </div>
+
+      <AddBillButton />
 
       <div className="stats">
         <div className="stat">

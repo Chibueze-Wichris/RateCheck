@@ -56,4 +56,10 @@ export class SupabaseAuditStore implements AuditStore {
     if (error) throw error;
     return data != null;
   }
+
+  async delete(id: string): Promise<boolean> {
+    const { data, error } = await this.client().from("audits").delete().eq("id", id).select("id");
+    if (error) throw error;
+    return (data?.length ?? 0) > 0;
+  }
 }

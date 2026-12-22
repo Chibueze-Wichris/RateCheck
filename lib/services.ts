@@ -19,6 +19,8 @@ export interface AuditStore {
   get(id: string): Promise<AuditRecord | null>;
   put(rec: AuditRecord): Promise<void>;
   isProcessed(messageId: string): Promise<boolean>;
+  /** Remove one audit record. Returns false when the id never existed. */
+  delete(id: string): Promise<boolean>;
 }
 export interface Notifier {
   send(payload: SlackPayload, record: AuditRecord): Promise<void>;
@@ -118,6 +120,11 @@ export class MemoryAuditStore implements AuditStore {
   }
   async isProcessed(messageId: string): Promise<boolean> {
     return this.processed.has(messageId);
+  }
+  async delete(id: string): Promise<boolean> {
+    // Only the audit row goes away; the messageId stays "processed" so a
+    // later inbox run cannot silently resurrect the record.
+    return this.audits.delete(id);
   }
 }
 
