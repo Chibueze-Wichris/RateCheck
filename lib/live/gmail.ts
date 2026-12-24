@@ -37,6 +37,21 @@ export class GmailMailbox implements Mailbox {
       const attachments = collectPdfAttachments(msg.payload);
       if (attachments.length === 0) continue;
 
+      // Gmail omits attachment bytes from messages.get; fetch any part that
+      // came back without inline data (small files only inline).
+      for (const att of attachments) {
+        if (att.contentBase64 || !att.attachmentId) continue;
+        const aRes = await fetch(
+          `https://gmail.googleapis.com/gmail/v1/users/me/messages/${m.id}/attachments/${att.attachmentId}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        if (!aRes.ok) {
+          throw new Error(`Gmail attachment fetch failed: ${aRes.status} (${att.filename})`);
+        }
+        const a = (await aRes.json()) as { data?: string };
+        if (a.data) att.contentBase64 = base64UrlToBase64(a.data);
+      }
+
       envelopes.push({
         messageId: msg.id,
         threadId: msg.threadId,
@@ -81,16 +96,18 @@ export async function sendDisputeEmail(rec: AuditRecord): Promise<void> {
   if (!res.ok) throw new Error(`Gmail send failed: ${res.status} ${await res.text()}`);
 }
 
-function collectPdfAttachments(payload: any, out: Attachment[] = []): Attachment[] {
+function collectPdfAttachments(
+  payload: any,
+  out: (Attachment & { attachmentId?: string })[] = []
+): (Attachment & { attachmentId?: string })[] {
   if (!payload) return out;
   if (payload.filename && payload.body?.attachmentId) {
     out.push({
       filename: payload.filename,
       contentType: payload.mimeType ?? "application/pdf",
       contentBase64: payload.body.data ? base64UrlToBase64(payload.body.data) : undefined,
+      attachmentId: payload.body.attachmentId,
     });
-    // note: bodies without inline data are fetched via attachments.get in
-    // a production hardening pass; inline data covers the common case
   }
   for (const part of payload.parts ?? []) collectPdfAttachments(part, out);
   return out;
