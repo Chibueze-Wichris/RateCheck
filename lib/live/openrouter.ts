@@ -11,10 +11,10 @@ import type { DocReader } from "@/lib/services";
  * it, a short list of free multimodal models is tried in order.
  */
 export const DEFAULT_OPENROUTER_FREE_MODELS = [
-  "google/gemini-2.0-flash-exp:free",
-  "qwen/qwen2.5-vl-7b-instruct:free",
-  "meta-llama/llama-3.2-90b-vision-instruct:free",
-  "google/gemma-3-27b-it:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "openrouter/free",
 ] as const;
 
 export function openRouterModels(): string[] {
