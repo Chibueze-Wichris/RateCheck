@@ -67,9 +67,12 @@ export function EmailPasswordForm() {
     boxSizing: "border-box" as const,
     padding: "10px 12px",
     borderRadius: 10,
-    border: "1px solid var(--line, #2a2f36)",
-    background: "var(--surface, #12161c)",
-    color: "inherit",
+    border: "1px solid var(--line, #e2e8f0)",
+    // Login page is a light card: light field + dark text (like .rc-field).
+    // Pairing a dark background with `color: inherit` made typed text invisible.
+    background: "var(--card, #ffffff)",
+    color: "var(--ink, #0f172a)",
+    fontSize: 14,
   };
 
   return (

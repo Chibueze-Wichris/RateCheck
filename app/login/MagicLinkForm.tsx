@@ -57,9 +57,11 @@ export function MagicLinkForm() {
           boxSizing: "border-box",
           padding: "10px 12px",
           borderRadius: 10,
-          border: "1px solid var(--line, #2a2f36)",
-          background: "var(--surface, #12161c)",
-          color: "inherit",
+          border: "1px solid var(--line, #e2e8f0)",
+          // Light card page: light field + dark text, never dark-on-dark.
+          background: "var(--card, #ffffff)",
+          color: "var(--ink, #0f172a)",
+          fontSize: 14,
         }}
       />
       <button type="submit" className="btn" disabled={busy} style={{ width: "100%", marginTop: 10 }}>
