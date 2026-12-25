@@ -125,6 +125,13 @@ export type SlackPayload = z.infer<typeof SlackPayloadSchema>;
 
 export const AuditRecordSchema = z.object({
   id: z.string(),
+  /**
+   * Supabase auth user id of the signed-in user whose action created this
+   * audit. Absent = system/legacy audit (scheduler, Slack upload, or rows
+   * created before ownership existed); those stay visible to any signed-in
+   * user, owned audits are visible only to their owner.
+   */
+  userId: z.string().optional(),
   loadId: z.string(),
   invoiceNumber: z.string(),
   carrierName: z.string().optional(),

@@ -10,8 +10,17 @@ import type { Services } from "@/lib/services";
  * - Preview (mock): the Gmail send is simulated and flagged as such.
  * - Live: the dispute email is actually sent via the Gmail API.
  */
-export async function approveDispute(deps: Services, recordId: string): Promise<AuditRecord> {
-  const rec = await deps.store.get(recordId);
+export async function approveDispute(
+  deps: Services,
+  recordId: string,
+  /**
+   * Signed-in web user approving from the #ratecheck page: scoped, so
+   * another user's dispute 404s. Omit only for the signature-verified
+   * Slack interaction endpoint (trusted channel action, no web session).
+   */
+  ownerUserId?: string
+): Promise<AuditRecord> {
+  const rec = await deps.store.get(recordId, ownerUserId);
   if (!rec) throw new ApprovalError(404, `No audit record ${recordId}`);
   if (rec.verdict !== "FAKE_FEE" || !rec.draft) {
     throw new ApprovalError(409, `Record ${recordId} is not an approvable dispute (verdict: ${rec.verdict})`);

@@ -27,8 +27,12 @@ const VERDICTS: VerdictKind[] = ["CLEAN", "LEGIT_FEE", "FAKE_FEE", "NEEDS_HUMAN"
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 
-/** C: audit a hand-entered bill and store the record. */
-export async function createLoad(services: Services, input: unknown): Promise<AuditRecord> {
+/** C: audit a hand-entered bill and store the record, owned by `ownerUserId`. */
+export async function createLoad(
+  services: Services,
+  input: unknown,
+  ownerUserId?: string
+): Promise<AuditRecord> {
   const body = (input ?? {}) as Record<string, unknown>;
   const loadId = str(body.loadId);
   const invoiceNumber = str(body.invoiceNumber);
@@ -64,6 +68,7 @@ export async function createLoad(services: Services, input: unknown): Promise<Au
   if (!rateCon) {
     record = {
       id,
+      ...(ownerUserId ? { userId: ownerUserId } : {}),
       loadId,
       invoiceNumber,
       carrierName,
@@ -101,6 +106,7 @@ export async function createLoad(services: Services, input: unknown): Promise<Au
 
     record = {
       id,
+      ...(ownerUserId ? { userId: ownerUserId } : {}),
       loadId,
       invoiceNumber,
       carrierName,
@@ -127,13 +133,14 @@ export async function createLoad(services: Services, input: unknown): Promise<Au
   return record;
 }
 
-/** U: operator override of the editable fields. */
+/** U: operator override of the editable fields. Scoped: another user's record 404s. */
 export async function updateLoad(
   services: Services,
   id: string,
-  input: unknown
+  input: unknown,
+  ownerUserId?: string
 ): Promise<AuditRecord> {
-  const rec = await services.store.get(id);
+  const rec = await services.store.get(id, ownerUserId);
   if (!rec) throw new LoadError(404, `No audit record ${id}`);
 
   const body = (input ?? {}) as Record<string, unknown>;
@@ -186,8 +193,12 @@ export async function updateLoad(
   return rec;
 }
 
-/** D: remove one record. */
-export async function deleteLoad(services: Services, id: string): Promise<void> {
-  const ok = await services.store.delete(id);
+/** D: remove one record. Scoped: another user's record deletes nothing (404). */
+export async function deleteLoad(
+  services: Services,
+  id: string,
+  ownerUserId?: string
+): Promise<void> {
+  const ok = await services.store.delete(id, ownerUserId);
   if (!ok) throw new LoadError(404, `No audit record ${id}`);
 }

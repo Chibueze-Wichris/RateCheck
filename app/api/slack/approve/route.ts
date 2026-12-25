@@ -28,7 +28,9 @@ export async function POST(req: Request) {
     if (!recordId || typeof recordId !== "string") {
       return NextResponse.json({ error: "recordId required" }, { status: 400 });
     }
-    const rec = await approveDispute(getServices(), recordId);
+    // Scoped to the signed-in user: the #ratecheck page only renders their
+    // own audits, and this endpoint can only approve those same audits.
+    const rec = await approveDispute(getServices(), recordId, user?.id);
     return NextResponse.json({ ok: true, approval: rec.approval });
   } catch (e) {
     if (e instanceof ApprovalError) {

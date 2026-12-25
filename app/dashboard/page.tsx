@@ -17,8 +17,11 @@ const timeShort = (iso: string) => {
 
 export default async function Dashboard() {
   await ensureSeeded();
-  const records = await getServices().store.all();
   const user = await getCurrentUser();
+  // Per-user visibility: signed-in users (Google / email-password /
+  // magic link — all the same user.id) see only their own audits plus
+  // unowned system audits. Signed-out visitors in live mode see none.
+  const records = user ? await getServices().store.all(user.id) : [];
 
   const totalDisputed = records.reduce((a, r) => a + r.disputedAmount, 0);
   const flagged = records.filter((r) => r.verdict === "FAKE_FEE").length;

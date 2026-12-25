@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { EnvelopeSchema } from "@/lib/contracts";
 import { getServices, isMock } from "@/lib/config";
+import { systemOwnerId } from "@/lib/auth";
 import { processEnvelope } from "@/lib/pipeline";
 import { verifySlackSignature } from "@/lib/slack/signature";
 import { downloadSlackFile, postVerdictThread } from "@/lib/live/slack";
@@ -68,7 +69,9 @@ export async function POST(req: Request) {
       ],
     });
 
-    const rec = await processEnvelope(env, services);
+    // Slack uploads have no web session: system-owned (or the configured
+    // RATECHECK_OWNER_USER_ID), visible to signed-in users on both pages.
+    const rec = await processEnvelope(env, services, systemOwnerId());
 
     // verdict card in the thread under the boss's upload
     if (process.env.SLACK_BOT_TOKEN && channel) {

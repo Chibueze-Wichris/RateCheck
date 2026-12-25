@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { Envelope } from "@/lib/contracts";
 import { EnvelopeSchema } from "@/lib/contracts";
 import { getServices, isMock } from "@/lib/config";
+import { systemOwnerId } from "@/lib/auth";
 import { runInbox, processEnvelope } from "@/lib/pipeline";
 
 export const dynamic = "force-dynamic";
@@ -33,12 +34,12 @@ export async function POST(req: Request) {
           skipped++;
           continue;
         }
-        await processEnvelope(env, services);
+        await processEnvelope(env, services, systemOwnerId());
         await services.mailbox.markProcessed(env.messageId);
         processed++;
       }
     } else {
-      const r = await runInbox(services);
+      const r = await runInbox(services, systemOwnerId());
       processed = r.processed.length;
       skipped = r.skipped;
     }

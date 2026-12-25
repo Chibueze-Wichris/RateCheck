@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServices, isMock } from "@/lib/config";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, systemOwnerId } from "@/lib/auth";
 import { runInbox } from "@/lib/pipeline";
 
 export const dynamic = "force-dynamic";
@@ -17,18 +17,21 @@ export const dynamic = "force-dynamic";
  * skipped, so a scheduler tick overlapping a manual click is safe.
  */
 export async function POST(req: Request) {
-  if (!isMock() && !hasSchedulerSecret(req)) {
-    const user = await getCurrentUser().catch(() => null);
-    if (!user) return NextResponse.json({ error: "Sign in to run an audit" }, { status: 401 });
+  // Scheduler-secret callers create system-owned audits; dashboard clicks
+  // create audits owned by the signed-in user (any sign-in method).
+  if (hasSchedulerSecret(req)) return runOnce(systemOwnerId());
+  const user = await getCurrentUser().catch(() => null);
+  if (!isMock() && !user) {
+    return NextResponse.json({ error: "Sign in to run an audit" }, { status: 401 });
   }
-  return runOnce();
+  return runOnce(user?.id);
 }
 
 export async function GET(req: Request) {
   if (!hasSchedulerSecret(req)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
-  return runOnce();
+  return runOnce(systemOwnerId());
 }
 
 function hasSchedulerSecret(req: Request): boolean {
@@ -42,9 +45,9 @@ function hasSchedulerSecret(req: Request): boolean {
   return false;
 }
 
-async function runOnce() {
+async function runOnce(ownerUserId?: string) {
   try {
-    const result = await runInbox(getServices());
+    const result = await runInbox(getServices(), ownerUserId);
     return NextResponse.json({ processed: result.processed.length, skipped: result.skipped });
   } catch (e) {
     console.error("audit/run failed:", e);

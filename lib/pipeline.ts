@@ -29,7 +29,12 @@ export function mockThreadTs() {
  * `processEnvelope` is a pure-ish orchestration over injected services, so the
  * mock mailbox (fixtures) and the live Gmail mailbox take the identical path.
  */
-export async function processEnvelope(env: Envelope, deps: Services): Promise<AuditRecord> {
+export async function processEnvelope(
+  env: Envelope,
+  deps: Services,
+  /** Signed-in user who triggered this audit; omitted = system audit. */
+  ownerUserId?: string
+): Promise<AuditRecord> {
   const att = env.attachments.find((a) => a.filename.includes("bill")) ?? env.attachments[0];
   const bill = await deps.reader.readBill(att);
 
@@ -43,6 +48,7 @@ export async function processEnvelope(env: Envelope, deps: Services): Promise<Au
     // No signed deal found — never guess, hand it to a human.
     const record: AuditRecord = {
       id,
+      ...(ownerUserId ? { userId: ownerUserId } : {}),
       loadId: bill.loadId,
       invoiceNumber: bill.invoiceNumber,
       carrierName: bill.carrierName,
@@ -88,6 +94,7 @@ export async function processEnvelope(env: Envelope, deps: Services): Promise<Au
 
   const record: AuditRecord = {
     id,
+    ...(ownerUserId ? { userId: ownerUserId } : {}),
     loadId: bill.loadId,
     invoiceNumber: bill.invoiceNumber,
     carrierName: bill.carrierName,
@@ -117,7 +124,11 @@ export async function processEnvelope(env: Envelope, deps: Services): Promise<Au
 }
 
 /** Poll the mailbox once. Idempotent: already-processed message IDs are skipped. */
-export async function runInbox(deps: Services): Promise<{ processed: AuditRecord[]; skipped: number }> {
+export async function runInbox(
+  deps: Services,
+  /** Signed-in user running the audit; omitted (scheduler) = system-owned. */
+  ownerUserId?: string
+): Promise<{ processed: AuditRecord[]; skipped: number }> {
   const envelopes = await deps.mailbox.listUnprocessed();
   const processed: AuditRecord[] = [];
   let skipped = 0;
@@ -127,7 +138,7 @@ export async function runInbox(deps: Services): Promise<{ processed: AuditRecord
       skipped++;
       continue;
     }
-    processed.push(await processEnvelope(env, deps));
+    processed.push(await processEnvelope(env, deps, ownerUserId));
     await deps.mailbox.markProcessed(env.messageId);
   }
   return { processed, skipped };

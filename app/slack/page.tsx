@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ensureSeeded, getServices, isMock } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth";
 import { fmt } from "@/lib/audit/engine";
 import type { AuditRecord } from "@/lib/contracts";
 import { ApproveButton } from "./ApproveButton";
@@ -33,9 +34,15 @@ function cardClass(v: AuditRecord["verdict"]): string {
 
 export default async function SlackChannel() {
   await ensureSeeded();
-  const records = (await getServices().store.all()).sort((a, b) =>
-    a.receivedAt.localeCompare(b.receivedAt)
-  );
+  const user = await getCurrentUser();
+  // Same per-user rule as the dashboard: only the signed-in user's own
+  // audits (plus unowned system audits) render here — Google,
+  // email/password, and magic-link sessions all scope by user.id.
+  const records = user
+    ? (await getServices().store.all(user.id)).sort((a, b) =>
+        a.receivedAt.localeCompare(b.receivedAt)
+      )
+    : [];
 
   return (
     <main className="rc-slack">

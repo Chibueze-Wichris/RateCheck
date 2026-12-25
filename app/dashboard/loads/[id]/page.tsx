@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ensureSeeded, getServices } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth";
 import { fmt } from "@/lib/audit/engine";
 import type { AuditRecord, CheckStatus } from "@/lib/contracts";
 import { CopyButton } from "./CopyButton";
@@ -20,7 +21,10 @@ const CHIP: Record<CheckStatus, string> = {
 export default async function LoadDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   await ensureSeeded(); // cold serverless instance → seed before the lookup
-  const record: AuditRecord | null = await getServices().store.get(id);
+  const user = await getCurrentUser();
+  if (!user) notFound(); // live + signed out: nothing is visible (mock always has the demo user)
+  // Scoped lookup: another signed-in user's audit reads as "not found".
+  const record: AuditRecord | null = await getServices().store.get(id, user.id);
   if (!record) notFound();
 
   const { bill, rateCon, pod } = record.evidence;

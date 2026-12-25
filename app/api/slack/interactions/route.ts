@@ -37,6 +37,10 @@ export async function POST(req: Request) {
   if (!recordId) return NextResponse.json({ error: "no action" }, { status: 400 });
 
   try {
+    // No web session exists on a Slack button click; the verified Slack
+    // signature above is the trust boundary here, so this stays unscoped
+    // (the in-app #ratecheck Approve button goes through the scoped
+    // /api/slack/approve endpoint instead).
     const rec = await approveDispute(getServices(), recordId);
 
     // refresh the card in the channel: button → "✅ Sent"

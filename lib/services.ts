@@ -14,13 +14,26 @@ export interface DocStore {
   getRateCon(loadId: string): Promise<RateCon | null>;
   getPod(loadId: string): Promise<Pod | null>;
 }
+/**
+ * Owner scoping for every read/delete:
+ * - `ownerUserId` omitted  → trusted/system call (tests, the signed Slack
+ *   interaction endpoint): sees everything.
+ * - `ownerUserId` provided → a signed-in user: sees records they created
+ *   plus unowned system/legacy records, never another user's audits.
+ *   (Other users' records behave exactly like nonexistent ones — 404/null.)
+ */
 export interface AuditStore {
-  all(): Promise<AuditRecord[]>;
-  get(id: string): Promise<AuditRecord | null>;
+  all(ownerUserId?: string): Promise<AuditRecord[]>;
+  get(id: string, ownerUserId?: string): Promise<AuditRecord | null>;
   put(rec: AuditRecord): Promise<void>;
   isProcessed(messageId: string): Promise<boolean>;
-  /** Remove one audit record. Returns false when the id never existed. */
-  delete(id: string): Promise<boolean>;
+  /** Remove one audit record. Returns false when the id never existed (or, when scoped, is not the caller's). */
+  delete(id: string, ownerUserId?: string): Promise<boolean>;
+}
+
+/** True when `ownerUserId` may see this record (see AuditStore scoping rules). */
+export function visibleTo(rec: AuditRecord, ownerUserId?: string): boolean {
+  return !ownerUserId || !rec.userId || rec.userId === ownerUserId;
 }
 export interface Notifier {
   send(payload: SlackPayload, record: AuditRecord): Promise<void>;
@@ -108,11 +121,14 @@ export class MemoryAuditStore implements AuditStore {
       this.processed = g.__ratecheckStore.processed;
     }
   }
-  async all(): Promise<AuditRecord[]> {
-    return [...this.audits.values()].sort((a, b) => b.auditedAt.localeCompare(a.auditedAt));
+  async all(ownerUserId?: string): Promise<AuditRecord[]> {
+    return [...this.audits.values()]
+      .filter((r) => visibleTo(r, ownerUserId))
+      .sort((a, b) => b.auditedAt.localeCompare(a.auditedAt));
   }
-  async get(id: string): Promise<AuditRecord | null> {
-    return this.audits.get(id) ?? null;
+  async get(id: string, ownerUserId?: string): Promise<AuditRecord | null> {
+    const rec = this.audits.get(id) ?? null;
+    return rec && visibleTo(rec, ownerUserId) ? rec : null;
   }
   async put(rec: AuditRecord): Promise<void> {
     this.audits.set(rec.id, rec);
@@ -121,9 +137,10 @@ export class MemoryAuditStore implements AuditStore {
   async isProcessed(messageId: string): Promise<boolean> {
     return this.processed.has(messageId);
   }
-  async delete(id: string): Promise<boolean> {
+  async delete(id: string, ownerUserId?: string): Promise<boolean> {
     // Only the audit row goes away; the messageId stays "processed" so a
     // later inbox run cannot silently resurrect the record.
+    if (!(await this.get(id, ownerUserId))) return false;
     return this.audits.delete(id);
   }
 }
