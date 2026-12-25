@@ -41,6 +41,13 @@ export function EmailPasswordForm() {
       });
       setBusy(false);
       if (error) {
+        // Retrying "Create account" with an email that already has an account:
+        // send them to sign-in (password they typed is kept) instead of a dead end.
+        if (/already registered/i.test(error.message)) {
+          setMode("signin");
+          setStatus("That email already has an account. Sign in with your password.");
+          return;
+        }
         setStatus(error.message);
         return;
       }
