@@ -42,6 +42,7 @@ export function getServices(): Services {
 function buildLiveServices(): Services {
   // Lazy imports so the mock preview never loads live-only dependencies.
   const { GeminiReader } = require("@/lib/live/gemini") as typeof import("@/lib/live/gemini");
+  const { OpenRouterReader } = require("@/lib/live/openrouter") as typeof import("@/lib/live/openrouter");
   const { GmailMailbox } = require("@/lib/live/gmail") as typeof import("@/lib/live/gmail");
   const { SheetsDocStore } = require("@/lib/live/sheets") as typeof import("@/lib/live/sheets");
   const { SupabaseAuditStore } = require("@/lib/live/supabase") as typeof import("@/lib/live/supabase");
@@ -50,7 +51,10 @@ function buildLiveServices(): Services {
   requireEnv(["GEMINI_API_KEY", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "NEXT_PUBLIC_SUPABASE_URL"]);
 
   return {
-    reader: new GeminiReader(process.env.GEMINI_API_KEY!),
+    reader: new GeminiReader(
+      process.env.GEMINI_API_KEY!,
+      process.env.OPENROUTER_API_KEY ? new OpenRouterReader(process.env.OPENROUTER_API_KEY) : undefined,
+    ),
     mailbox: new GmailMailbox(),
     docStore: new SheetsDocStore(),
     store: new SupabaseAuditStore(),
