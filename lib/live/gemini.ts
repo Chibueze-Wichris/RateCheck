@@ -17,7 +17,7 @@ export class GeminiReader implements DocReader {
 
     const google = createGoogleGenerativeAI({ apiKey: this.apiKey });
     const { object } = await generateObject({
-      model: google("gemini-2.0-flash"), // free tier
+      model: google("gemini-3.8-flash"), // current free-tier Flash model
       schema: BillSchema,
       messages: [
         {
