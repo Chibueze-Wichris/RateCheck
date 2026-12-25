@@ -153,6 +153,7 @@ export default async function SlackChannel() {
                       email={r.approval?.sentTo ?? r.emailFrom}
                       draftSubject={r.draft.subject}
                       serverSent={sent}
+                      simulated={r.approval?.simulated ?? false}
                     />
                   )}
 

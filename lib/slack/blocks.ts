@@ -14,11 +14,14 @@ const VERDICT_EMOJI: Record<string, string> = {
  * so both surfaces stay in lockstep with the audit data.
  */
 export function buildVerdictBlocks(rec: AuditRecord): object[] {
+  const noRateCon = rec.checks.some((c) => c.id === "ratecon");
   const headline =
     rec.verdict === "FAKE_FEE"
       ? `Surprise fee caught — dispute ${fmt(rec.disputedAmount)}`
       : rec.verdict === "NEEDS_HUMAN"
-        ? "Detention billed, but the POD can't prove it — needs a human"
+        ? noRateCon
+          ? "No signed RateCon found for this load — needs a human"
+          : "Detention billed, but the POD can't prove it — needs a human"
         : rec.verdict === "LEGIT_FEE"
           ? `Detention confirmed by the POD (${fmt(rec.detention?.billedAmount ?? 0)} — legitimate)`
           : "Clean bill — math and terms all match";

@@ -1,10 +1,48 @@
 import { NextResponse } from "next/server";
-import { getServices } from "@/lib/config";
+import { getServices, isMock } from "@/lib/config";
+import { getCurrentUser } from "@/lib/auth";
 import { runInbox } from "@/lib/pipeline";
 
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+/**
+ * Run one Gmail inbox audit.
+ *
+ * Callers:
+ * - Dashboard button (POST, signed-in user in live mode)
+ * - Scheduler (GET for Vercel Cron, or POST from Supabase pg_cron / external
+ *   cron) with `Authorization: Bearer <CRON_SECRET>` or the ingest secret.
+ *
+ * The audit itself is idempotent: already-processed Gmail message IDs are
+ * skipped, so a scheduler tick overlapping a manual click is safe.
+ */
+export async function POST(req: Request) {
+  if (!isMock() && !hasSchedulerSecret(req)) {
+    const user = await getCurrentUser().catch(() => null);
+    if (!user) return NextResponse.json({ error: "Sign in to run an audit" }, { status: 401 });
+  }
+  return runOnce();
+}
+
+export async function GET(req: Request) {
+  if (!hasSchedulerSecret(req)) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+  return runOnce();
+}
+
+function hasSchedulerSecret(req: Request): boolean {
+  const ingestSecret = process.env.INGEST_SHARED_SECRET;
+  if (ingestSecret && req.headers.get("x-ingest-secret") === ingestSecret) return true;
+
+  const auth = req.headers.get("authorization") ?? "";
+  const cronSecret = process.env.CRON_SECRET;
+  if (cronSecret && auth === `Bearer ${cronSecret}`) return true;
+  if (ingestSecret && auth === `Bearer ${ingestSecret}`) return true;
+  return false;
+}
+
+async function runOnce() {
   try {
     const result = await runInbox(getServices());
     return NextResponse.json({ processed: result.processed.length, skipped: result.skipped });

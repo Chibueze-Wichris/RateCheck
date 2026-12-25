@@ -32,10 +32,16 @@ function fallbackText(rec: AuditRecord): string {
 
 /** Live alert notifier: bot token preferred, incoming webhook as fallback. */
 export class SlackNotifier implements Notifier {
-  async send(payload: SlackPayload, _record: AuditRecord): Promise<void> {
+  async send(payload: SlackPayload, record: AuditRecord): Promise<void> {
+    // Bills dropped directly into Slack are answered in-thread by the Events
+    // route (postVerdictThread). Skip the top-level alert for those so the
+    // channel does not get the same verdict card twice.
+    if (record.messageId.startsWith("slack-")) return;
+
     const channel = process.env.SLACK_CHANNEL_ID || "#ratecheck";
+    const blocks = buildVerdictBlocks(record);
     if (process.env.SLACK_BOT_TOKEN) {
-      await botCall("chat.postMessage", { channel, text: payload.text });
+      await botCall("chat.postMessage", { channel, text: payload.text, blocks });
       return;
     }
     const url = process.env.SLACK_WEBHOOK_URL;
@@ -43,7 +49,7 @@ export class SlackNotifier implements Notifier {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: payload.text }),
+      body: JSON.stringify({ text: payload.text, blocks }),
     });
     if (!res.ok) throw new Error(`Slack webhook failed: ${res.status}`);
   }

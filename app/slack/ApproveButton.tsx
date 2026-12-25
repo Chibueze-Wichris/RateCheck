@@ -9,6 +9,8 @@ interface Props {
   draftSubject: string;
   /** True when THIS serverless instance already has the record marked sent. */
   serverSent: boolean;
+  /** True when the recorded send was simulated (mock preview). */
+  simulated?: boolean;
 }
 
 const keyFor = (id: string) => `rc-dispute-sent:${id}`;
@@ -21,15 +23,17 @@ const keyFor = (id: string) => `rc-dispute-sent:${id}`;
  *    remembers the click so the green confirmation survives a reload even
  *    when the page instance hasn't seen it.
  */
-export function ApproveButton({ recordId, email, draftSubject, serverSent }: Props) {
+export function ApproveButton({ recordId, email, draftSubject, serverSent, simulated = false }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(serverSent);
+  const [sentSimulated, setSentSimulated] = useState(simulated);
 
   useEffect(() => {
     if (serverSent) {
       setSent(true);
+      setSentSimulated(simulated);
       return;
     }
     try {
@@ -37,7 +41,7 @@ export function ApproveButton({ recordId, email, draftSubject, serverSent }: Pro
     } catch {
       /* storage unavailable: rely on server state only */
     }
-  }, [recordId, serverSent]);
+  }, [recordId, serverSent, simulated]);
 
   async function approve() {
     setBusy(true);
@@ -50,6 +54,7 @@ export function ApproveButton({ recordId, email, draftSubject, serverSent }: Pro
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "approval failed");
+      setSentSimulated(Boolean(data.approval?.simulated));
       try {
         localStorage.setItem(keyFor(recordId), "1");
       } catch {
@@ -69,7 +74,7 @@ export function ApproveButton({ recordId, email, draftSubject, serverSent }: Pro
       <div>
         <div className="rc-slk-sent">
           ✅ Dispute sent to {email}
-          <span className="rc-slk-sim"> · simulated in preview</span>
+          {sentSimulated && <span className="rc-slk-sim"> · simulated in preview</span>}
         </div>
       </div>
     );
