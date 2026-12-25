@@ -1,4 +1,5 @@
 import { MagicLinkForm } from "./MagicLinkForm";
+import { EmailPasswordForm } from "./EmailPasswordForm";
 
 export default async function LoginPage({
   searchParams,
@@ -13,13 +14,14 @@ export default async function LoginPage({
           R
         </div>
         <h1 style={{ fontSize: 24 }}>Sign in to RateCheck</h1>
-        <p className="subtitle">Use the Google account connected to your billing inbox, or get a magic link by email.</p>
+        <p className="subtitle">Sign in with Google, email and password, or a magic link. No confirmation email needed.</p>
         {error && (
           <p style={{ fontSize: 13, color: "#f0857a", marginTop: 12 }}>{decodeURIComponent(error)}</p>
         )}
         <a href="/api/auth/google" className="btn" style={{ display: "inline-block" }}>
           Continue with Google →
         </a>
+        <EmailPasswordForm />
         <MagicLinkForm />
         <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 18 }}>
           Live mode only. The preview runs an open demo session — no sign-in required.
