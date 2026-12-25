@@ -6,7 +6,7 @@ export async function GET(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) {
-    return NextResponse.json({ error: "Supabase auth is not configured" }, { status: 500 });
+    return NextResponse.redirect(new URL("/login?error=Supabase%20auth%20is%20not%20configured", req.url));
   }
 
   const cookieStore = await cookies();
@@ -29,7 +29,8 @@ export async function GET(req: Request) {
     options: { redirectTo: `${origin}/auth/callback` },
   });
   if (error || !data.url) {
-    return NextResponse.json({ error: error?.message ?? "OAuth start failed" }, { status: 500 });
+    const message = encodeURIComponent(error?.message ?? "OAuth start failed");
+    return NextResponse.redirect(new URL(`/login?error=${message}`, req.url));
   }
   return NextResponse.redirect(data.url);
 }

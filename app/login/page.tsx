@@ -1,8 +1,11 @@
-export default function LoginPage({
+import { MagicLinkForm } from "./MagicLinkForm";
+
+export default async function LoginPage({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  const { error } = await searchParams;
   return (
     <main className="page-narrow" style={{ paddingTop: 80 }}>
       <div className="card" style={{ maxWidth: 440, margin: "0 auto", textAlign: "center", padding: 36 }}>
@@ -10,10 +13,14 @@ export default function LoginPage({
           R
         </div>
         <h1 style={{ fontSize: 24 }}>Sign in to RateCheck</h1>
-        <p className="subtitle">Use the Google account connected to your billing inbox.</p>
+        <p className="subtitle">Use the Google account connected to your billing inbox, or get a magic link by email.</p>
+        {error && (
+          <p style={{ fontSize: 13, color: "#f0857a", marginTop: 12 }}>{decodeURIComponent(error)}</p>
+        )}
         <a href="/api/auth/google" className="btn" style={{ display: "inline-block" }}>
           Continue with Google →
         </a>
+        <MagicLinkForm />
         <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 18 }}>
           Live mode only. The preview runs an open demo session — no sign-in required.
         </p>
