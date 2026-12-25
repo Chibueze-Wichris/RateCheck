@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { getServices, isMock } from "@/lib/config";
 import { approveDispute, ApprovalError } from "@/lib/approval";
 import { verifySlackSignature } from "@/lib/slack/signature";
@@ -43,11 +43,21 @@ export async function POST(req: Request) {
     // /api/slack/approve endpoint instead).
     const rec = await approveDispute(getServices(), recordId);
 
-    // refresh the card in the channel: button → "✅ Sent"
+    // Refresh the card in the channel: button → "✅ Sent". Deferred with
+    // after(): the dispute is already sent and recorded above, so a slow
+    // or failing card update must never turn this approval into an error
+    // response (Slack shows that as a failed button click) — and replying
+    // promptly keeps the click inside Slack's 3-second ack window.
     const channel = payload?.channel?.id;
     const ts = payload?.message?.ts;
     if (channel && ts && process.env.SLACK_BOT_TOKEN) {
-      await updateVerdictMessage(rec, channel, ts);
+      after(async () => {
+        try {
+          await updateVerdictMessage(rec, channel, ts);
+        } catch (e) {
+          console.error("slack card update failed (approval already sent):", e);
+        }
+      });
     }
     return new Response("", { status: 200 });
   } catch (e) {
