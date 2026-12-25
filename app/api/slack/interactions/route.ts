@@ -1,6 +1,6 @@
 import { NextResponse, after } from "next/server";
 import { getServices, isMock } from "@/lib/config";
-import { approveDispute, ApprovalError } from "@/lib/approval";
+import { approveDispute } from "@/lib/approval";
 import { verifySlackSignature } from "@/lib/slack/signature";
 import { updateVerdictMessage } from "@/lib/live/slack";
 
@@ -8,8 +8,16 @@ export const dynamic = "force-dynamic";
 
 /**
  * Slack Interactivity endpoint (live mode) — the "Approve & send dispute"
- * button on the verdict card. Verifies the signature, sends the approved
- * Gmail reply, then refreshes the card to "✅ Sent".
+ * button on the verdict card.
+ *
+ * Slack gives interactive endpoints only ~3 seconds to acknowledge a click
+ * before it shows the user a warning and drops the request — but approving
+ * means a Gmail send plus a database write, which routinely takes longer
+ * (cold starts alone can eat the budget). So this handler now: verifies
+ * the signature, acknowledges with 200 immediately, and does the approval
+ * (then the card refresh to "✅ Sent") in after(). Approval failures are
+ * reported back to the clicker as an ephemeral message via response_url
+ * instead of an HTTP error Slack renders as a warning sign.
  */
 export async function POST(req: Request) {
   const raw = await req.text();
@@ -34,37 +42,51 @@ export async function POST(req: Request) {
 
   const action = payload?.actions?.[0];
   const recordId: string | undefined = action?.value ?? action?.action_id?.split(":")[1];
-  if (!recordId) return NextResponse.json({ error: "no action" }, { status: 400 });
+  if (!recordId) return new Response("", { status: 200 }); // not an approve click; ack and ignore
 
-  try {
-    // No web session exists on a Slack button click; the verified Slack
-    // signature above is the trust boundary here, so this stays unscoped
-    // (the in-app #ratecheck Approve button goes through the scoped
-    // /api/slack/approve endpoint instead).
-    const rec = await approveDispute(getServices(), recordId);
+  const channel: string | undefined = payload?.channel?.id;
+  const ts: string | undefined = payload?.message?.ts;
+  const responseUrl: string | undefined =
+    typeof payload?.response_url === "string" && payload.response_url.startsWith("https://hooks.slack.com/")
+      ? payload.response_url
+      : undefined;
 
-    // Refresh the card in the channel: button → "✅ Sent". Deferred with
-    // after(): the dispute is already sent and recorded above, so a slow
-    // or failing card update must never turn this approval into an error
-    // response (Slack shows that as a failed button click) — and replying
-    // promptly keeps the click inside Slack's 3-second ack window.
-    const channel = payload?.channel?.id;
-    const ts = payload?.message?.ts;
-    if (channel && ts && process.env.SLACK_BOT_TOKEN) {
-      after(async () => {
+  after(async () => {
+    try {
+      // No web session exists on a Slack button click; the verified Slack
+      // signature above is the trust boundary here, so this stays unscoped
+      // (the in-app #ratecheck Approve button goes through the scoped
+      // /api/slack/approve endpoint instead).
+      const rec = await approveDispute(getServices(), recordId);
+
+      // Refresh the card in the channel: button → "✅ Sent". Failure here
+      // is cosmetic only (the dispute is already sent and recorded).
+      if (channel && ts && process.env.SLACK_BOT_TOKEN) {
         try {
           await updateVerdictMessage(rec, channel, ts);
         } catch (e) {
           console.error("slack card update failed (approval already sent):", e);
         }
-      });
+      }
+    } catch (e) {
+      console.error("slack interaction approval failed:", e);
+      if (responseUrl) {
+        const message = e instanceof Error ? e.message : "interaction failed";
+        try {
+          await fetch(responseUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              response_type: "ephemeral",
+              text: `⚠️ RateCheck couldn't send that dispute: ${message}`,
+            }),
+          });
+        } catch (notifyErr) {
+          console.error("slack ephemeral error report failed:", notifyErr);
+        }
+      }
     }
-    return new Response("", { status: 200 });
-  } catch (e) {
-    if (e instanceof ApprovalError) {
-      return NextResponse.json({ error: e.message }, { status: e.status });
-    }
-    console.error("slack interaction failed:", e);
-    return NextResponse.json({ error: e instanceof Error ? e.message : "interaction failed" }, { status: 500 });
-  }
+  });
+
+  return new Response("", { status: 200 });
 }
